@@ -1,0 +1,109 @@
+name: Submit a Tool Card
+description: Submit a new UX research tool card to the OUR.ai Tool Repository (no git command line required)
+title: "[Tool Card]: "
+labels: ["tool-submission", "needs-review"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for sharing your work with **Open User Research (OUR.ai)**!
+        Before submitting, confirm the two baseline rules:
+        1. **No company IP** (no employer code, internal templates, or confidential research).
+        2. **No real participant data** (fictional or synthetic examples only).
+
+  - type: input
+    id: tool_name
+    attributes:
+      label: "★ Tool Name"
+      description: "The tool's name as people will search for it."
+    validations:
+      required: true
+
+  - type: input
+    id: summary
+    attributes:
+      label: "★ One-Sentence Summary"
+      description: "In plain words: what it does and for whom."
+    validations:
+      required: true
+
+  - type: input
+    id: research_task
+    attributes:
+      label: "★ Research Task"
+      description: "The step in the research process it supports (e.g., coding interview transcripts, survey suitability planning, cleaning survey exports)."
+    validations:
+      required: true
+
+  - type: dropdown
+    id: tool_type
+    attributes:
+      label: "★ Tool Type"
+      options:
+        - Claude / Agent Skill (SKILL.md)
+        - Prompt pack
+        - Custom GPT
+        - Agent
+        - Script (R / Python / etc.)
+        - Notebook
+        - MCP server
+        - Other
+    validations:
+      required: true
+
+  - type: input
+    id: authors
+    attributes:
+      label: "★ Author(s) & Credit Line"
+      description: "Name and contact/profile link for each material contributor, plus Working Group if applicable."
+    validations:
+      required: true
+
+  - type: input
+    id: link
+    attributes:
+      label: "Link"
+      description: "Where the tool lives (GitHub repo, Drive folder, write-up, or demo)."
+
+  - type: input
+    id: model_tested
+    attributes:
+      label: "★ Model Tested & Last Checked Date"
+      description: "e.g., 'Claude Opus 4.5, checked 2026-11-01' (or 'None' if non-LLM)."
+    validations:
+      required: true
+
+  - type: dropdown
+    id: evaluation
+    attributes:
+      label: "★ Evaluation"
+      options:
+        - Not evaluated
+        - Informally tested by author
+        - Evaluated against WG-20 gold-standard datasets
+    validations:
+      required: true
+
+  - type: textarea
+    id: data_handling
+    attributes:
+      label: "★ Data Handling (Data it touches & Where data goes)"
+      description: "Specify whether it touches None / researcher notes only / participant data, and whether data stays local or goes to a named AI model provider or third-party service."
+    validations:
+      required: true
+
+  - type: input
+    id: license_maintainer
+    attributes:
+      label: "★ License, Permission to Share & Maintainer"
+      description: "State license (MIT for code, CC BY 4.0 for content/skills), confirm permission to share, and name the maintainer."
+    validations:
+      required: true
+
+  - type: textarea
+    id: details
+    attributes:
+      label: "★ Intended Use, How to Start & Known Failure Modes"
+      description: "Include setup steps (<15 mins) or link to your README, plus specific known failure modes (and optional sample input/output, bias risks, and output verification steps)."
+    validations:
+      required: true

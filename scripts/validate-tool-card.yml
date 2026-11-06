@@ -1,0 +1,21 @@
+name: Validate Tool Cards
+
+on:
+  pull_request:
+    paths:
+      - 'tools/**.md'
+      - 'scripts/validate_tool_card.py'
+  workflow_dispatch:
+
+jobs:
+  validate:
+    name: Check 16 Required (★) Fields
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run Tool Card Validator
+        run: python3 scripts/validate_tool_card.py
