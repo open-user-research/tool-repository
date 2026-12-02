@@ -168,8 +168,8 @@
 
   function tiersHTML() {
     return `<div class="tiers">
-      <div class="tier"><h3><span class="pill screened">Screened</span></h3><p>A WG-19 steward checked every file for hidden instructions, code that sends data out, secrets, company IP and real participant data. <strong>Screened for safety, not tested.</strong></p></div>
-      <div class="tier"><h3><span class="pill scored">Scored</span></h3><p>A reviewer also tested it on WG-20's open gold-standard data and applied the standards groups' checklists. Each standard gets its own row, with no overall pass mark.</p></div>
+      <div class="tier"><h3><span class="pill screened">Screened</span></h3><p>An OUR.ai steward checked every file for hidden instructions, code that sends data out, secrets, company IP and real participant data. <strong>Screened for safety, not tested.</strong></p></div>
+      <div class="tier"><h3><span class="pill scored">Scored</span></h3><p>A reviewer also tested it on OUR.ai's open gold-standard data and applied the standards groups' checklists. Each standard gets its own row, with no overall pass mark.</p></div>
       <div class="tier"><h3><span class="pill made">${MADE_ICON}Made in OUR.ai</span></h3><p>Built inside a working group. Tools from outside OUR.ai are listed on the same terms.</p></div>
     </div>`;
   }
@@ -304,22 +304,22 @@
   }
   function reportModal(t) {
     openModal(`<h2 id="modal-title">Report a problem with ${esc(t.title)}</h2>
-      <p style="color:var(--muted);font-size:.93rem">No GitHub account needed. Reports go to WG-19, who can pause the tool's listing while they look.</p>
+      <p style="color:var(--muted);font-size:.93rem">No GitHub account needed. Reports go to OUR.ai's stewards, who can pause the tool's listing while they look.</p>
       <form class="form" id="rf" style="grid-template-columns:1fr">
         <div><label for="r1">What happened?</label><textarea id="r1" required placeholder="For example: it invented a quote, or asked for data it shouldn't need"></textarea></div>
         <div><label for="r2">Which assistant and model?</label><input id="r2" placeholder="For example: ChatGPT, GPT-5"></div>
         <div><label for="r3">How serious is it?</label><select id="r3"><option>Wrong or misleading output</option><option>Safety or privacy concern</option><option>Doesn't install or run</option><option>Card is out of date</option></select></div>
         <button class="btn primary" type="submit">Send report</button>
       </form><div id="rdone"></div>`);
-    $("#rf").addEventListener("submit", (e) => { e.preventDefault(); $("#rdone").innerHTML = `<div class="okbox"><strong>Prototype:</strong> nothing was sent. On the live site this opens an issue for WG-19 on your behalf, and safety reports pause the listing until a steward reviews it.</div>`; });
+    $("#rf").addEventListener("submit", (e) => { e.preventDefault(); $("#rdone").innerHTML = `<div class="okbox"><strong>Prototype:</strong> nothing was sent. On the live site this opens an issue for OUR.ai's stewards on your behalf, and safety reports pause the listing until a steward reviews it.</div>`; });
   }
 
   /* ---------- how it works ---------- */
   function how() {
     const steps = [
       ["1", "Share", "An author shares a tool through the form on this site, or a pull request. It stays on the author's own GitHub.", ""],
-      ["2", "Screen", "A WG-19 steward checks every file for safety and lists the tool as Screened.", "people"],
-      ["3", "Score", "A reviewer tests it on WG-20 gold-standard data and fills in the scorecard form. The tool becomes Scored.", "people"],
+      ["2", "Screen", "An OUR.ai steward checks every file for safety and lists the tool as Screened.", "people"],
+      ["3", "Score", "A reviewer tests it on OUR.ai's open gold-standard data and fills in the scorecard form. The tool becomes Scored.", "people"],
       ["4", "Publish", "This site rebuilds itself from the repository. Nobody edits pages by hand.", "auto"]
     ];
     $("#main").innerHTML = `<section class="hero"><div class="wrap"><h1>How it works</h1><p class="lead">How a tool gets listed, what the labels mean, and how reviewers score it.</p></div></section>
@@ -365,7 +365,7 @@
           <ol class="next-steps">
             <li><strong>A steward turns your answers into a tool card</strong> and opens the pull request on GitHub for you.</li>
             <li><strong>Automatic checks</strong> confirm the required fields are there and scan for secrets.</li>
-            <li><strong>Safety screen.</strong> A WG-19 steward reads every file. Usually within a week.</li>
+            <li><strong>Safety screen.</strong> An OUR.ai steward reads every file. Usually within a week.</li>
             <li><strong>Listed as Screened.</strong> Researchers can find and download it.</li>
             <li><strong>Scoring, when you're ready.</strong> You add a few more fields, and a reviewer tests it on gold-standard data.</li>
           </ol>
@@ -427,7 +427,7 @@
         <div class="panel"><h2>How a review works</h2>
           <ol class="next-steps">
             <li><strong>Pick a Screened tool</strong> from the queue, and check its pinned version.</li>
-            <li><strong>Run it</strong> on the WG-20 gold-standard slice for its task, and work through the checklists.</li>
+            <li><strong>Run it</strong> on the gold-standard dataset for its task, and work through the checklists.</li>
             <li><strong>Consult if a flag trips.</strong> Ask the standards group in Circle or by email. No answer in ten working days means you decide and say so.</li>
             <li><strong>Fill in the form</strong> on GitHub. It's a web form; you need a free GitHub account and a place in the reviewer pool.</li>
             <li><strong>An automation opens a pull request</strong> that updates the listing record and rebuilds the site data. A steward checks and merges it, and the scorecard goes live.</li>
