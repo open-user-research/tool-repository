@@ -1,0 +1,13 @@
+{
+  "card": "tools/uxr-synthesis-skills.md",
+  "tier": "Screened",
+  "made_in_ourai": false,
+  "group": null,
+  "stage": "Analyze",
+  "kind": "Skill set",
+  "works_with": ["Claude", "Codex", "Cursor"],
+  "pinned": {"version": "Pinned commit (example)", "repo": "renaissancerachel/uxr-synthesis-skills", "path": null, "date": "2026-11-20"},
+  "screened": {"by": "WG-19 steward", "date": "2026-11-28"},
+  "scored": null,
+  "scores": {}
+}

@@ -1,0 +1,13 @@
+{
+  "card": "tools/survey-suitability-gate.md",
+  "tier": "Screened",
+  "made_in_ourai": true,
+  "group": "WG-04",
+  "stage": "Plan",
+  "kind": "Skill",
+  "works_with": ["Claude", "ChatGPT", "Cursor", "Codex"],
+  "pinned": {"version": "v0.3.1-draft", "repo": "open-user-research/wg04-quant-skills", "path": "survey-suitability-gate", "date": "2026-10-25"},
+  "screened": {"by": "WG-19 steward", "date": "2026-11-24"},
+  "scored": null,
+  "scores": {}
+}

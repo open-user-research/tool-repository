@@ -1,0 +1,13 @@
+{
+  "card": "prototype/cards/claim-map-prompts.md",
+  "tier": "Screened",
+  "made_in_ourai": true,
+  "group": "WG-01",
+  "stage": "Report",
+  "kind": "Prompt pack",
+  "works_with": ["Any assistant"],
+  "pinned": {"version": "Playbook draft, 2 Nov 2026", "repo": null, "path": null, "date": "2026-11-02"},
+  "screened": {"by": "WG-19 steward", "date": "2026-11-26"},
+  "scored": null,
+  "scores": {}
+}

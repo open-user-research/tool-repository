@@ -1,0 +1,18 @@
+{
+  "card": "prototype/cards/qual-coding-prompts.md",
+  "tier": "Scored",
+  "made_in_ourai": true,
+  "group": "WG-01",
+  "stage": "Analyze",
+  "kind": "Prompt pack",
+  "works_with": ["Any assistant"],
+  "pinned": {"version": "Playbook draft, 2 Nov 2026", "repo": null, "path": null, "date": "2026-11-02"},
+  "screened": {"by": "WG-19 steward", "date": "2026-11-24"},
+  "scored": {"by": "WG-19 reviewer", "date": "2026-12-01", "model": "GPT-5 and Claude Sonnet 4.5"},
+  "scores": {
+    "wg19": {"result": "4 of 5", "level": "mixed", "note": "License not stated yet."},
+    "gold": {"result": "0.68 agreement", "level": "good", "note": "Coded a slice of a WG-20 interview dataset; agreement with the dataset's human codes was substantial (Cohen's kappa 0.68)."},
+    "quality": {"result": "3 of 4", "level": "mixed", "note": "Failure modes are specific; no tested accuracy claim on the card yet."},
+    "privacy": {"result": "5 of 6", "level": "mixed", "note": "Recommends a local model but doesn't say which hosted providers are acceptable for participant data."}
+  }
+}
