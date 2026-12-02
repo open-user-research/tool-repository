@@ -1,6 +1,6 @@
 {
- "built_at": "2026-12-02 20:59 UTC",
- "commit": "6332512",
+ "built_at": "2026-12-02 21:08 UTC",
+ "commit": "be0ae06",
  "branch": "claude/project-thread-v5k8y7",
  "tools": [
   {
@@ -508,7 +508,7 @@
    ]
   },
   "format": {
-   "label": "What you get",
+   "label": "Type",
    "values": [
     "Prompts",
     "Skill",
