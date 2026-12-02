@@ -1,6 +1,6 @@
 {
- "built_at": "2026-12-02 20:34 UTC",
- "commit": "5e88374",
+ "built_at": "2026-12-02 20:59 UTC",
+ "commit": "6332512",
  "branch": "claude/project-thread-v5k8y7",
  "tools": [
   {
@@ -555,5 +555,45 @@
     "Made in OUR.ai"
    ]
   }
- }
+ },
+ "stages": [
+  {
+   "name": "Plan",
+   "blurb": "Scope the question, choose a method, design the study.",
+   "activities": [
+    "Plan & design",
+    "Recruit & screen"
+   ]
+  },
+  {
+   "name": "Collect",
+   "blurb": "Run sessions and gather data.",
+   "activities": [
+    "Collect data"
+   ]
+  },
+  {
+   "name": "Analyze",
+   "blurb": "Code, count and make sense of what you gathered.",
+   "activities": [
+    "Analyze qualitative",
+    "Analyze quantitative"
+   ]
+  },
+  {
+   "name": "Report & share",
+   "blurb": "Turn findings into claims others can check, and share them safely.",
+   "activities": [
+    "Synthesize & report",
+    "Share & protect"
+   ]
+  },
+  {
+   "name": "Whole study",
+   "blurb": "Workflows that run across several stages.",
+   "activities": [
+    "End-to-end workflows"
+   ]
+  }
+ ]
 }

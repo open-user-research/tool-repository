@@ -95,9 +95,23 @@
     FACETS.forEach((k) => state.sel[k].forEach((v) => chips.push(`<button class="achip" data-k="${k}" data-v="${esc(v)}" aria-label="Remove ${esc(v)}">${esc(v)} <span aria-hidden="true">×</span></button>`)));
     $("#active").innerHTML = chips.length ? chips.join("") + `<button class="linkbtn" data-clear>Clear all</button>` : "";
   }
+  // Group results by high-level stage. A tool sits under the stage of its first research activity.
+  const stageOf = (t) => { const a = vals(t, "activity")[0]; return (DATA.stages.find((g) => g.activities.includes(a)) || DATA.stages[DATA.stages.length - 1]).name; };
+  function groupedHTML(list) {
+    const filtered = activeCount() > 0 || !!state.q;
+    return DATA.stages.map((g) => {
+      const tools = list.filter((t) => stageOf(t) === g.name);
+      if (!tools.length && filtered) return "";
+      const soon = DATA.coming.filter((c) => g.activities.includes(c.activity));
+      const body = tools.length
+        ? `<div class="grid">${tools.map(cardHTML).join("")}</div>`
+        : `<p class="stage-empty">${soon.length ? `Nothing listed yet. Coming: ${soon.map((c) => `${esc(c.name)} (${esc(c.group)})`).join("; ")}.` : `No working group is building tools for this stage yet. <a href="#/submit">Share one you use.</a>`}</p>`;
+      return `<section class="stage"><div class="stage-head"><h3>${esc(g.name)} <span class="n">${tools.length}</span></h3><p>${esc(g.blurb)}</p></div>${body}</section>`;
+    }).join("");
+  }
   function renderGrid() {
     const list = DATA.tools.filter((t) => passes(t));
-    $("#grid").innerHTML = list.length ? list.map(cardHTML).join("") : emptyHTML();
+    $("#grid").innerHTML = list.length ? groupedHTML(list) : emptyHTML();
     $("#count").textContent = `${list.length} of ${DATA.tools.length} tools`;
     $("#rail-done").textContent = `Show ${list.length} tool${list.length === 1 ? "" : "s"}`;
     renderRail(); renderActive();
@@ -127,7 +141,7 @@
       <div class="results">
         <div class="res-head"><div><h2>Tools</h2><p id="count"></p></div><button class="btn ghost small" id="mfilters" aria-expanded="false" aria-controls="rail">Filters</button></div>
         <div class="active" id="active"></div>
-        <div class="grid" id="grid"></div>
+        <div id="grid"></div>
       </div>
     </div></section>
 
