@@ -1,6 +1,6 @@
 {
- "built_at": "2026-12-02 21:18 UTC",
- "commit": "a638ce7",
+ "built_at": "2026-12-02 21:29 UTC",
+ "commit": "d5ed831",
  "branch": "claude/project-thread-v5k8y7",
  "tools": [
   {
@@ -192,7 +192,13 @@
      "It may offer a short 2 to 3 question in-product prompt in the meantime.",
      "It should warn that a survey can't prove a release caused the drop."
     ],
-    "note": "From the skill's own test cases. The scenario is fictional, so it's safe to paste anywhere."
+    "note": "From the skill's own test cases. The scenario is fictional, so it's safe to paste anywhere.",
+    "check": [
+     "Redo any sample-size or response-rate maths it gives you, or ask it to show the working.",
+     "Look up any source it cites. Skills can still invent references.",
+     "Try your questions on 3 to 5 real people before you launch."
+    ],
+    "escalate": "the result will drive a big decision, you need to compare subgroups, or someone wants to claim a change caused an effect."
    },
    "slug": "survey-planning",
    "listing_path": "prototype/listings/survey-planning.json"
@@ -338,7 +344,12 @@
      "It should point you to a design that can, such as an experiment that changes one thing at a time.",
      "It may suggest a survey for how people experienced the change, alongside that design."
     ],
-    "note": "From the skill's own test cases. The scenario is fictional, so it's safe to paste anywhere."
+    "note": "From the skill's own test cases. The scenario is fictional, so it's safe to paste anywhere.",
+    "check": [
+     "Read its reasons, not just its verdict. Do they match your actual situation?",
+     "If it says a survey won't work, ask what would, and why."
+    ],
+    "escalate": "it says not to run a survey and you're under pressure to run one anyway."
    },
    "slug": "survey-suitability-gate",
    "listing_path": "prototype/listings/survey-suitability-gate.json"

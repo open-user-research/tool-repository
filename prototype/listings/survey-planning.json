@@ -71,6 +71,12 @@
       "It may offer a short 2 to 3 question in-product prompt in the meantime.",
       "It should warn that a survey can't prove a release caused the drop."
     ],
-    "note": "From the skill's own test cases. The scenario is fictional, so it's safe to paste anywhere."
+    "note": "From the skill's own test cases. The scenario is fictional, so it's safe to paste anywhere.",
+    "check": [
+      "Redo any sample-size or response-rate maths it gives you, or ask it to show the working.",
+      "Look up any source it cites. Skills can still invent references.",
+      "Try your questions on 3 to 5 real people before you launch."
+    ],
+    "escalate": "the result will drive a big decision, you need to compare subgroups, or someone wants to claim a change caused an effect."
   }
 }

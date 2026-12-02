@@ -45,6 +45,11 @@
       "It should point you to a design that can, such as an experiment that changes one thing at a time.",
       "It may suggest a survey for how people experienced the change, alongside that design."
     ],
-    "note": "From the skill's own test cases. The scenario is fictional, so it's safe to paste anywhere."
+    "note": "From the skill's own test cases. The scenario is fictional, so it's safe to paste anywhere.",
+    "check": [
+      "Read its reasons, not just its verdict. Do they match your actual situation?",
+      "If it says a survey won't work, ask what would, and why."
+    ],
+    "escalate": "it says not to run a survey and you're under pressure to run one anyway."
   }
 }

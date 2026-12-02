@@ -354,3 +354,6 @@ details.more[open] summary::before{content:"▾ "}
 .trybox .btn{flex:none}
 .actions .btn[disabled]{opacity:.55;cursor:not-allowed}
 .actions a.btn{text-align:center;text-decoration:none;display:block}
+.score tr.na .dim b{color:var(--muted)}
+.checked{font-size:.88rem;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:14px 0 0}
+.escalate{margin:8px 0 0;padding:8px 12px;border-left:3px solid #d9a400;background:#fffbf0;font-size:.92rem}

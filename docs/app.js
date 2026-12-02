@@ -168,7 +168,7 @@
 
   function tiersHTML() {
     return `<div class="tiers">
-      <div class="tier"><h3><span class="pill screened">Screened</span></h3><p>An OUR.ai steward checked every file for hidden instructions, code that sends data out, secrets, company IP and real participant data. <strong>Screened for safety, not tested.</strong></p></div>
+      <div class="tier"><h3><span class="pill screened">Screened</span></h3><p>An OUR.ai steward checked every file for hidden instructions, code that sends data out, secrets, company IP and real participant data. <strong>Screened for safety, not tested.</strong> It doesn't check whether the output is right, or what your AI provider does with your data.</p></div>
       <div class="tier"><h3><span class="pill scored">Scored</span></h3><p>A reviewer also tested it on OUR.ai's open gold-standard data and applied the standards groups' checklists. Each standard gets its own row, with no overall pass mark.</p></div>
       <div class="tier"><h3><span class="pill made">${MADE_ICON}Made in OUR.ai</span></h3><p>Built inside a working group. Tools from outside OUR.ai are listed on the same terms.</p></div>
     </div>`;
@@ -196,6 +196,7 @@
           <div class="trybox"><p id="try-prompt">${esc(t.try.prompt)}</p><button class="btn ghost small" id="copy-try">Copy</button></div>
           <p class="fine">${esc(t.try.note || "")}</p></li>
         <li><strong>Compare what you get with this:</strong><ul>${t.try.look_for.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></li>
+        ${t.try.check ? `<li><strong>Before you rely on it, check this yourself:</strong><ul>${t.try.check.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>${t.try.escalate ? `<p class="escalate"><strong>Get a researcher involved when</strong> ${esc(t.try.escalate)}</p>` : ""}</li>` : ""}
         <li><strong>Tell us how it went</strong> on the <a href="${FEEDBACK_URL}" target="_blank" rel="noopener">feedback board</a>: which assistant you used, what surprised you, and what it got wrong.</li>
       </ol>
     </div>`;
@@ -211,8 +212,7 @@
     const rows = liveDims().map((d) => {
       const r = t.scores && t.scores[d.key];
       return `<tr><td class="dim"><b>${esc(d.label)}</b><span class="anno" title="Prototype note, not part of the design">${esc(d.group)}</span></td><td>${r ? `<span class="res ${esc(r.level)}">${esc(r.result)}</span><div class="note">${esc(r.note)}</div>` : `<span class="res none">Not tested yet</span>`}</td></tr>`;
-    }).join("");
-    const coming = futureDims().map((d) => d.label.toLowerCase()).join(", ");
+    }).join("") + futureDims().map((d) => `<tr class="na"><td class="dim"><b>${esc(d.label)}</b><span class="anno" title="Prototype note, not part of the design">${esc(d.group)}</span></td><td><span class="res none">Not assessed yet</span><div class="note">No published standard to check against yet.</div></td></tr>`).join("");
 
     const detail = (name, title) => s[name] ? `<h3>${esc(title)}</h3>${s[name]}` : "";
 
@@ -245,6 +245,7 @@
             <span class="arrow" aria-hidden="true">→</span>
             <div><b>Where it's processed</b>By the AI assistant you run it in, under that account's terms.${f["Where data goes"] ? `<span class="anote">Author's note: ${esc(f["Where data goes"])}</span>` : ""}</div>
           </div>
+          ${/participant/i.test(f["Data it touches"] || "") && !/no participant/i.test(f["Data it touches"] || "") ? `<p class="orgrule"><strong>Consent:</strong> check that your participants agreed to their data being processed by AI before you use this tool.</p>` : ""}
           <p class="orgrule"><strong>Your organization's rules come first.</strong> If you're not sure your assistant is approved for this kind of data, check before you use it.</p>
         </div>
 
@@ -252,10 +253,10 @@
           <h2>Scorecard</h2>
           <p class="anno block">Prototype note: every status, score, date and reviewer on this page is made up to show the format. No tool has been reviewed yet.</p>
           ${t.tier === "Screened"
-            ? `<div class="screened-note"><strong>Screened for safety, not tested.</strong> Check its output carefully.</div>`
-            : `<p class="scoremeta">Tested ${esc(fmtDate(t.scored.date))} on ${esc(t.scored.model)}. No overall pass mark; read the rows that matter to you.</p>`}
+            ? `<div class="screened-note"><strong>Screened for safety, not tested.</strong> Nobody has checked its output yet, so check it carefully.</div>`
+            : `<p class="scoremeta">Tested ${esc(fmtDate(t.scored.date))} on ${esc(t.scored.model)} by one reviewer, one run. Treat these as a first look, not proof. No overall pass mark; read the rows that matter to you.</p>`}
           <table class="score"><tbody>${rows}</tbody></table>
-          <p class="more-dims">Coming as standards are published: ${esc(coming)}.</p>
+          <p class="checked"><strong>What screening checks:</strong> hidden instructions, code that sends your data out, secrets, company IP and real participant data in the files. <strong>It doesn't check</strong> whether the output is right, or what your AI provider does with your data.</p>
         </div>
 
         ${s["How to start"] ? `<div class="panel"><h2>How to use it</h2>${s["How to start"]}</div>` : ""}
