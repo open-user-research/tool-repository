@@ -175,10 +175,12 @@
   }
 
   /* ---------- getting and trying a tool ---------- */
+  // The standalone artifact copy cannot serve zips, so it sets __DL_BASE__ to the files on GitHub.
+  const DL_BASE = window.__DL_BASE__ || "";
   const FEEDBACK_URL = "https://www.figma.com/board/ce0clEH6WEVK2HqXfbvodm";
   function getButton(t, isPrompt) {
     const g = t.get || {};
-    if (g.kind === "download") return `<a class="btn primary" id="dl" href="${esc(g.file)}" download>Download skill (.zip)</a><p class="fine">Version ${esc((t.pinned && t.pinned.version) || "")}. <a href="${esc(g.source)}" target="_blank" rel="noopener">View the files on GitHub</a></p>`;
+    if (g.kind === "download") return `<a class="btn primary" id="dl" href="${esc(DL_BASE + g.file)}" ${DL_BASE ? 'target="_blank" rel="noopener"' : "download"}>Download skill (.zip)</a><p class="fine">Version ${esc((t.pinned && t.pinned.version) || "")}. <a href="${esc(g.source)}" target="_blank" rel="noopener">View the files on GitHub</a></p>`;
     if (g.kind === "external") return `<a class="btn primary" href="${esc(g.url)}" target="_blank" rel="noopener">${esc(g.label || "Get it")} ↗</a><p class="fine">Hosted by its author. Follow the setup steps in their README.</p>`;
     if (g.kind === "unavailable") return `<button class="btn primary" disabled>Not available yet</button><p class="fine">${esc(g.why)}</p>`;
     return `<button class="btn primary" id="get">${isPrompt ? "Copy the prompts" : "Download skill"}</button>`;
