@@ -6,6 +6,8 @@
   const REPO = "open-user-research/tool-repository";
   let DATA = null;
   const state = { q: "", stage: "All" };
+  // "Made in OUR.ai" mark: a circle of contributors around a shared center
+  const MADE_ICON = '<svg class="made-ico" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="currentColor"><circle cx="8" cy="8" r="2.4"/><circle cx="8.00" cy="2.80" r="1.55"/><circle cx="12.50" cy="5.40" r="1.55"/><circle cx="12.50" cy="10.60" r="1.55"/><circle cx="8.00" cy="13.20" r="1.55"/><circle cx="3.50" cy="10.60" r="1.55"/><circle cx="3.50" cy="5.40" r="1.55"/></svg>';
 
   const $ = (s, el) => (el || document).querySelector(s);
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -17,7 +19,7 @@
   function badges(t) {
     const b = [];
     b.push(t.tier === "Scored" ? `<span class="pill scored">Scored</span>` : `<span class="pill screened">Screened</span>`);
-    b.push(t.made_in_ourai ? `<span class="pill made">Made in OUR.ai</span>` : `<span class="pill ext">From outside OUR.ai</span>`);
+    b.push(t.made_in_ourai ? `<span class="pill made">${MADE_ICON}Made in OUR.ai</span>` : `<span class="pill ext">From outside OUR.ai</span>`);
     return b.join("");
   }
   const liveDims = () => DATA.dimensions.filter((d) => d.live);
@@ -83,7 +85,7 @@
     return `<div class="tiers">
       <div class="tier"><h3><span class="pill screened">Screened</span></h3><p>A WG-19 steward checked every file for hidden instructions, code that sends data out, secrets, company IP and real participant data. <strong>Screened for safety, not tested.</strong></p></div>
       <div class="tier"><h3><span class="pill scored">Scored</span></h3><p>A reviewer also tested it on WG-20's open gold-standard data and applied the standards groups' checklists. Each standard gets its own row, with no overall pass mark.</p></div>
-      <div class="tier"><h3><span class="pill made">Made in OUR.ai</span></h3><p>Built inside a working group. Tools from outside OUR.ai are listed on the same terms.</p></div>
+      <div class="tier"><h3><span class="pill made">${MADE_ICON}Made in OUR.ai</span></h3><p>Built inside a working group. Tools from outside OUR.ai are listed on the same terms.</p></div>
     </div>`;
   }
 

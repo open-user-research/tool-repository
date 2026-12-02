@@ -282,3 +282,4 @@ details.more[open] summary::before{content:"▾ "}
 .pipeline.four{grid-template-columns:repeat(4,1fr)}
 .sec-head .grp{display:flex;gap:6px;flex-wrap:wrap}
 @media (max-width:760px){.pipeline.four{grid-template-columns:1fr}}
+.made-ico{flex:none;color:var(--brand-light)}
