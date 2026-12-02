@@ -3,7 +3,17 @@
   "tier": "Screened",
   "made_in_ourai": true,
   "group": "WG-01",
-  "stage": "Report",
+  "facets": {
+    "activity": [
+      "Synthesize & report"
+    ],
+    "method": [
+      "Qualitative"
+    ],
+    "format": "Prompts",
+    "data": "Participant data",
+    "role": "Checks your work"
+  },
   "kind": "Prompt pack",
   "works_with": [
     "Any assistant"

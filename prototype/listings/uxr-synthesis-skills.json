@@ -3,7 +3,18 @@
   "tier": "Screened",
   "made_in_ourai": false,
   "group": null,
-  "stage": "Analyze",
+  "facets": {
+    "activity": [
+      "Analyze qualitative",
+      "Synthesize & report"
+    ],
+    "method": [
+      "Qualitative"
+    ],
+    "format": "Skill",
+    "data": "Participant data",
+    "role": "Runs steps for you"
+  },
   "kind": "Skill set",
   "works_with": [
     "Claude",

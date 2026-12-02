@@ -3,7 +3,17 @@
   "tier": "Scored",
   "made_in_ourai": true,
   "group": "WG-01",
-  "stage": "Analyze",
+  "facets": {
+    "activity": [
+      "Analyze qualitative"
+    ],
+    "method": [
+      "Qualitative"
+    ],
+    "format": "Prompts",
+    "data": "Participant data",
+    "role": "Drafts, you decide"
+  },
   "kind": "Prompt pack",
   "works_with": [
     "Any assistant"

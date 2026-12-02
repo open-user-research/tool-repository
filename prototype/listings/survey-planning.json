@@ -3,7 +3,17 @@
   "tier": "Scored",
   "made_in_ourai": true,
   "group": "WG-04",
-  "stage": "Plan",
+  "facets": {
+    "activity": [
+      "Plan & design"
+    ],
+    "method": [
+      "Survey & quant"
+    ],
+    "format": "Skill",
+    "data": "Aggregate or de-identified",
+    "role": "Drafts, you decide"
+  },
   "kind": "Skill",
   "works_with": [
     "Claude",

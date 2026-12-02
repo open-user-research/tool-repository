@@ -32,3 +32,7 @@ cd docs && python3 -m http.server 8000
 ```
 
 Open http://localhost:8000. Add `?view=back` to the URL, or use the Back stage toggle, to see which file each part of a page comes from.
+
+## Filters
+
+The site filters on seven facets: research activity, method, what you get, data it uses, what the AI does, works with, and review. The vocabulary lives in `pipeline.json` under `facets`. In the prototype each tool's values sit in its listing record under `facets`. In the real library, the author would pick them from fixed lists on the tool card, and a steward would check them at screening. Values with no tools are still shown, as dashed chips, so gaps in coverage are visible.

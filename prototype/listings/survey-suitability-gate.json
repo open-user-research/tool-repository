@@ -3,7 +3,17 @@
   "tier": "Screened",
   "made_in_ourai": true,
   "group": "WG-04",
-  "stage": "Plan",
+  "facets": {
+    "activity": [
+      "Plan & design"
+    ],
+    "method": [
+      "Survey & quant"
+    ],
+    "format": "Checker",
+    "data": "No participant data",
+    "role": "Checks your work"
+  },
   "kind": "Skill",
   "works_with": [
     "Claude",

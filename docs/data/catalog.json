@@ -1,6 +1,6 @@
 {
- "built_at": "2026-12-02 20:30 UTC",
- "commit": "0943e98",
+ "built_at": "2026-12-02 20:34 UTC",
+ "commit": "5e88374",
  "branch": "claude/project-thread-v5k8y7",
  "tools": [
   {
@@ -33,7 +33,17 @@
    "tier": "Scored",
    "made_in_ourai": true,
    "group": "WG-01",
-   "stage": "Analyze",
+   "facets": {
+    "activity": [
+     "Analyze qualitative"
+    ],
+    "method": [
+     "Qualitative"
+    ],
+    "format": "Prompts",
+    "data": "Participant data",
+    "role": "Drafts, you decide"
+   },
    "kind": "Prompt pack",
    "works_with": [
     "Any assistant"
@@ -110,7 +120,17 @@
    "tier": "Scored",
    "made_in_ourai": true,
    "group": "WG-04",
-   "stage": "Plan",
+   "facets": {
+    "activity": [
+     "Plan & design"
+    ],
+    "method": [
+     "Survey & quant"
+    ],
+    "format": "Skill",
+    "data": "Aggregate or de-identified",
+    "role": "Drafts, you decide"
+   },
    "kind": "Skill",
    "works_with": [
     "Claude",
@@ -187,7 +207,17 @@
    "tier": "Screened",
    "made_in_ourai": true,
    "group": "WG-01",
-   "stage": "Report",
+   "facets": {
+    "activity": [
+     "Synthesize & report"
+    ],
+    "method": [
+     "Qualitative"
+    ],
+    "format": "Prompts",
+    "data": "Participant data",
+    "role": "Checks your work"
+   },
    "kind": "Prompt pack",
    "works_with": [
     "Any assistant"
@@ -243,7 +273,17 @@
    "tier": "Screened",
    "made_in_ourai": true,
    "group": "WG-04",
-   "stage": "Plan",
+   "facets": {
+    "activity": [
+     "Plan & design"
+    ],
+    "method": [
+     "Survey & quant"
+    ],
+    "format": "Checker",
+    "data": "No participant data",
+    "role": "Checks your work"
+   },
    "kind": "Skill",
    "works_with": [
     "Claude",
@@ -296,7 +336,18 @@
    "tier": "Screened",
    "made_in_ourai": false,
    "group": null,
-   "stage": "Analyze",
+   "facets": {
+    "activity": [
+     "Analyze qualitative",
+     "Synthesize & report"
+    ],
+    "method": [
+     "Qualitative"
+    ],
+    "format": "Skill",
+    "data": "Participant data",
+    "role": "Runs steps for you"
+   },
    "kind": "Skill set",
    "works_with": [
     "Claude",
@@ -382,37 +433,43 @@
    "name": "Open-end codeframe builder",
    "group": "WG-04",
    "what": "Builds a codeframe from open-ended survey answers, with a validation step.",
-   "stage": "Spec in progress"
+   "stage": "Spec in progress",
+   "activity": "Analyze quantitative"
   },
   {
    "name": "Re-identification and PII screen",
    "group": "WG-04",
    "what": "Checks a dataset or report for re-identification risk before it's shared.",
-   "stage": "Idea"
+   "stage": "Idea",
+   "activity": "Share & protect"
   },
   {
    "name": "Qualitative analysis prompts and agents",
    "group": "WG-03",
    "what": "Tested prompts and agents for AI-assisted qualitative analysis, built on WG-03's rigor framework.",
-   "stage": "Planning"
+   "stage": "Planning",
+   "activity": "Analyze qualitative"
   },
   {
    "name": "Agentic workflow templates",
    "group": "WG-17",
    "what": "Ready-to-adapt multi-step research workflows, with guidance on when not to automate.",
-   "stage": "Collecting case studies"
+   "stage": "Collecting case studies",
+   "activity": "End-to-end workflows"
   },
   {
    "name": "Prompt library and swap test",
    "group": "WG-01",
    "what": "The full Playbook prompt library, plus a test for moving a workflow between Claude, ChatGPT, Gemini or a local model.",
-   "stage": "Drafting"
+   "stage": "Drafting",
+   "activity": "End-to-end workflows"
   },
   {
    "name": "Synthetic-user evaluation",
    "group": "WG-18",
    "what": "A way to judge when synthetic users or digital twins can and can't stand in for real participants.",
-   "stage": "Exploring"
+   "stage": "Exploring",
+   "activity": "Collect data"
   }
  ],
  "guides": [
@@ -426,5 +483,77 @@
    "group": "WG-17",
    "what": "A plain-language guide to whether AI agents can help your work, and how to start."
   }
- ]
+ ],
+ "facets": {
+  "activity": {
+   "label": "Research activity",
+   "values": [
+    "Plan & design",
+    "Recruit & screen",
+    "Collect data",
+    "Analyze qualitative",
+    "Analyze quantitative",
+    "Synthesize & report",
+    "Share & protect",
+    "End-to-end workflows"
+   ]
+  },
+  "method": {
+   "label": "Method",
+   "values": [
+    "Qualitative",
+    "Survey & quant",
+    "Mixed methods",
+    "Synthetic & AI-moderated"
+   ]
+  },
+  "format": {
+   "label": "What you get",
+   "values": [
+    "Prompts",
+    "Skill",
+    "Agent or workflow",
+    "Checker",
+    "Dataset",
+    "Guide"
+   ]
+  },
+  "data": {
+   "label": "Data it uses",
+   "values": [
+    "No participant data",
+    "Aggregate or de-identified",
+    "Participant data"
+   ]
+  },
+  "role": {
+   "label": "What the AI does",
+   "values": [
+    "Drafts, you decide",
+    "Checks your work",
+    "Runs steps for you",
+    "Stands in for participants"
+   ]
+  },
+  "works": {
+   "label": "Works with",
+   "values": [
+    "Any assistant",
+    "Claude",
+    "ChatGPT",
+    "Gemini",
+    "Cursor",
+    "Codex",
+    "Local model"
+   ]
+  },
+  "review": {
+   "label": "Review",
+   "values": [
+    "Scored",
+    "Screened",
+    "Made in OUR.ai"
+   ]
+  }
+ }
 }

@@ -5,7 +5,7 @@
 
   const REPO = "open-user-research/tool-repository";
   let DATA = null;
-  const state = { q: "", stage: "All" };
+  const state = { q: "", activity: "All", open: false, sel: { method: new Set(), format: new Set(), data: new Set(), role: new Set(), works: new Set(), review: new Set() } };
   // "Made in OUR.ai" mark: a circle of contributors around a shared center
   const MADE_ICON = '<svg class="made-ico" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="currentColor"><circle cx="8" cy="8" r="2.4"/><circle cx="8.00" cy="2.80" r="1.55"/><circle cx="12.50" cy="5.40" r="1.55"/><circle cx="12.50" cy="10.60" r="1.55"/><circle cx="8.00" cy="13.20" r="1.55"/><circle cx="3.50" cy="10.60" r="1.55"/><circle cx="3.50" cy="5.40" r="1.55"/></svg>';
 
@@ -26,27 +26,74 @@
   const futureDims = () => DATA.dimensions.filter((d) => !d.live);
 
   /* ---------- home ---------- */
-  function matches(t) {
-    if (state.stage !== "All" && t.stage !== state.stage) return false;
+  // Facets come from each listing's "facets" block; the vocabulary lives in pipeline.json.
+  const DRAWER = ["method", "format", "data", "role", "works", "review"];
+  function vals(t, key) {
+    const f = t.facets || {};
+    if (key === "works") return t.works_with || [];
+    if (key === "review") return [t.tier].concat(t.made_in_ourai ? ["Made in OUR.ai"] : []);
+    const v = f[key];
+    return Array.isArray(v) ? v : v ? [v] : [];
+  }
+  function passes(t, skip) {
+    if (skip !== "activity" && state.activity !== "All" && !vals(t, "activity").includes(state.activity)) return false;
+    for (const k of DRAWER) {
+      if (k === skip) continue;
+      const sel = state.sel[k];
+      if (sel.size && !vals(t, k).some((v) => sel.has(v))) return false;
+    }
     if (state.q) {
-      const hay = [t.title, t.summary, t.fields["Research task"], t.kind, t.group, t.stage].join(" ").toLowerCase();
-      return state.q.toLowerCase().split(/\s+/).every((w) => hay.includes(w));
+      const hay = [t.title, t.summary, t.fields["Research task"], t.kind, t.group, ...Object.values(t.facets || {}).flat()].join(" ").toLowerCase();
+      if (!state.q.toLowerCase().split(/\s+/).every((w) => hay.includes(w))) return false;
     }
     return true;
   }
+  const countFor = (key, v) => DATA.tools.filter((t) => passes(t, key) && vals(t, key).includes(v)).length;
+  const activeCount = () => DRAWER.reduce((n, k) => n + state.sel[k].size, 0);
+
   function cardHTML(t) {
+    const f = t.facets || {};
+    const meta = [(f.activity || []).join(", "), f.format].filter(Boolean).join(" · ");
     return `<a class="tcard" href="#/tool/${esc(t.slug)}">
       <div class="row">${badges(t)}</div>
       <h3>${esc(t.title)}</h3>
       <p class="sum">${esc(t.summary)}</p>
+      ${meta ? `<p class="tmeta">${esc(meta)}</p>` : ""}
     </a>`;
   }
+  function emptyHTML() {
+    const a = state.activity;
+    const soon = a === "All" ? [] : DATA.coming.filter((c) => c.activity === a);
+    if (soon.length) return `<div class="empty"><strong>Nothing listed for ${esc(a)} yet.</strong> Coming from the working groups: ${soon.map((c) => `${esc(c.name)} (${esc(c.group)})`).join("; ")}.</div>`;
+    if (a !== "All" && !activeCount() && !state.q) return `<div class="empty"><strong>No working group is building tools for ${esc(a)} yet.</strong> If you use one, <a href="#/submit">share it</a>.</div>`;
+    return `<div class="empty">No tools match. <button class="linkbtn" data-clear>Clear filters</button>, or <a href="#/submit">share one you use</a>.</div>`;
+  }
+  function renderActivity() {
+    const acts = ["All"].concat(DATA.facets.activity.values);
+    $("#acts").innerHTML = acts.map((v) => {
+      const n = v === "All" ? DATA.tools.filter((t) => passes(t, "activity")).length : countFor("activity", v);
+      return `<button class="chipbtn${n ? "" : " zero"}" data-act="${esc(v)}" aria-pressed="${state.activity === v}">${esc(v)} <span class="n">${n}</span></button>`;
+    }).join("");
+  }
+  function renderDrawer() {
+    $("#drawer").innerHTML = DRAWER.map((k) => {
+      const fc = DATA.facets[k];
+      return `<fieldset class="fgroup"><legend>${esc(fc.label)}</legend><div class="grp">${fc.values.map((v) => {
+        const on = state.sel[k].has(v), n = countFor(k, v);
+        return `<button class="chipbtn small${n || on ? "" : " zero"}" data-k="${k}" data-v="${esc(v)}" aria-pressed="${on}"${n || on ? "" : " disabled"}>${esc(v)} <span class="n">${n}</span></button>`;
+      }).join("")}</div></fieldset>`;
+    }).join("") + `<div class="fnote">Each tool's author picks these from fixed lists on the tool card, so filters stay consistent as the library grows.</div>`;
+    const ac = activeCount();
+    $("#ftoggle").innerHTML = `Filters${ac ? ` <span class="n on">${ac}</span>` : ""}`;
+    $("#fclear").hidden = !ac;
+  }
   function renderGrid() {
-    const list = DATA.tools.filter(matches);
-    $("#grid").innerHTML = list.length ? list.map(cardHTML).join("") : `<div class="empty">No tools match. Try another word, or <a href="#/submit">share one you use</a>.</div>`;
+    const list = DATA.tools.filter((t) => passes(t));
+    $("#grid").innerHTML = list.length ? list.map(cardHTML).join("") : emptyHTML();
+    $("#count").textContent = `${list.length} of ${DATA.tools.length} tools`;
+    renderActivity(); renderDrawer();
   }
   function home() {
-    const stages = ["All", "Plan", "Analyze", "Report"];
     const m = $("#main");
     m.innerHTML = `
     <section class="hero"><div class="wrap">
@@ -60,9 +107,11 @@
     </div></section>
 
     <section class="block"><div class="wrap">
-      <div class="sec-head"><h2>Tools</h2>
-        <div class="grp" role="group" aria-label="Stage">${stages.map((o) => `<button class="chipbtn" data-v="${esc(o)}" aria-pressed="${state.stage === o}">${esc(o)}</button>`).join("")}</div>
+      <div class="sec-head"><div><h2>Tools</h2><p id="count"></p></div>
+        <div class="fctl"><button class="linkbtn" id="fclear" data-clear hidden>Clear filters</button><button class="btn ghost small" id="ftoggle" aria-expanded="${state.open}" aria-controls="drawer">Filters</button></div>
       </div>
+      <div class="acts" id="acts" role="group" aria-label="Research activity"></div>
+      <div class="drawer" id="drawer"${state.open ? "" : " hidden"}></div>
       <div class="grid" id="grid"></div>
     </div></section>
 
@@ -74,11 +123,14 @@
     renderGrid();
     const q = $("#q");
     q.addEventListener("input", () => { state.q = q.value.trim(); renderGrid(); });
-    m.querySelectorAll(".chipbtn").forEach((b) => b.addEventListener("click", () => {
-      state.stage = b.dataset.v;
-      m.querySelectorAll(".chipbtn").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.v === state.stage)));
-      renderGrid();
-    }));
+    m.addEventListener("click", (e) => {
+      const b = e.target.closest("button");
+      if (!b) return;
+      if (b.dataset.act) { state.activity = b.dataset.act; renderGrid(); }
+      else if (b.dataset.k) { const s = state.sel[b.dataset.k]; s.has(b.dataset.v) ? s.delete(b.dataset.v) : s.add(b.dataset.v); renderGrid(); }
+      else if (b.hasAttribute("data-clear")) { DRAWER.forEach((k) => state.sel[k].clear()); state.activity = "All"; renderGrid(); }
+      else if (b.id === "ftoggle") { state.open = !state.open; $("#drawer").hidden = !state.open; b.setAttribute("aria-expanded", String(state.open)); }
+    });
   }
 
   function tiersHTML() {
