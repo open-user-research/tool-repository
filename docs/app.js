@@ -27,8 +27,8 @@
 
   /* ---------- home ---------- */
   // Facets come from each listing's "facets" block; the vocabulary lives in pipeline.json.
-  const FACETS = ["activity", "format", "method", "role", "works", "review"];
-  const OPEN_BY_DEFAULT = ["activity", "format", "method"];
+  const FACETS = ["works", "review", "activity", "format", "method", "role"];
+  const OPEN_BY_DEFAULT = ["works", "review", "activity", "format", "method"];
   function vals(t, key) {
     const f = t.facets || {};
     if (key === "works") return t.works_with || [];
