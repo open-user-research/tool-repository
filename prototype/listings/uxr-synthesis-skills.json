@@ -5,9 +5,21 @@
   "group": null,
   "stage": "Analyze",
   "kind": "Skill set",
-  "works_with": ["Claude", "Codex", "Cursor"],
-  "pinned": {"version": "Pinned commit (example)", "repo": "renaissancerachel/uxr-synthesis-skills", "path": null, "date": "2026-11-20"},
-  "screened": {"by": "WG-19 steward", "date": "2026-11-28"},
+  "works_with": [
+    "Claude",
+    "Codex",
+    "Cursor"
+  ],
+  "pinned": {
+    "version": "Pinned commit (example)",
+    "repo": "renaissancerachel/uxr-synthesis-skills",
+    "path": null,
+    "date": "2026-11-20"
+  },
+  "screened": {
+    "by": "WG-19 steward",
+    "date": "2026-11-28"
+  },
   "scored": null,
   "scores": {}
 }

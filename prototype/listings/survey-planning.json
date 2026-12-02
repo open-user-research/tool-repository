@@ -5,14 +5,47 @@
   "group": "WG-04",
   "stage": "Plan",
   "kind": "Skill",
-  "works_with": ["Claude", "ChatGPT", "Cursor", "Codex"],
-  "pinned": {"version": "v1.0.0", "repo": "open-user-research/wg04-quant-skills", "path": "survey-planning", "date": "2026-11-06"},
-  "screened": {"by": "WG-19 steward", "date": "2026-11-24"},
-  "scored": {"by": "WG-19 reviewer", "date": "2026-12-01", "model": "Claude Sonnet 4.5"},
+  "works_with": [
+    "Claude",
+    "ChatGPT",
+    "Cursor",
+    "Codex"
+  ],
+  "pinned": {
+    "version": "v1.0.0",
+    "repo": "open-user-research/wg04-quant-skills",
+    "path": "survey-planning",
+    "date": "2026-11-06"
+  },
+  "screened": {
+    "by": "WG-19 steward",
+    "date": "2026-11-24"
+  },
+  "scored": {
+    "by": "WG-19 reviewer",
+    "date": "2026-12-01",
+    "model": "Claude Sonnet 4.5"
+  },
   "scores": {
-    "wg19": {"result": "5 of 5", "level": "good", "note": "Runs from the How to start steps in under 15 minutes; licensed; fictional examples only."},
-    "gold": {"result": "No dataset yet", "level": "na", "note": "WG-20 has no gold-standard dataset for survey planning. Checked against the package's own 15 evaluation cases instead."},
-    "quality": {"result": "3 of 4", "level": "mixed", "note": "Accuracy claims rest on mocked runs, not live runs across models."},
-    "privacy": {"result": "4 of 4", "level": "good", "note": "Asks for aggregate figures only and says so up front."}
+    "wg19": {
+      "result": "5 of 5",
+      "level": "good",
+      "note": "Runs from the How to start steps in under 15 minutes; licensed; fictional examples only."
+    },
+    "gold": {
+      "result": "No dataset yet",
+      "level": "na",
+      "note": "WG-20 has no gold-standard dataset for survey planning. Checked against the package's own 15 evaluation cases instead."
+    },
+    "quality": {
+      "result": "3 of 4",
+      "level": "mixed",
+      "note": "Accuracy claims rest on mocked runs, not live runs across models."
+    },
+    "privacy": {
+      "result": "4 of 4",
+      "level": "good",
+      "note": "Asks for aggregate figures only and says so up front."
+    }
   }
 }

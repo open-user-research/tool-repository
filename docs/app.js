@@ -164,6 +164,7 @@
           <p class="fine">${t.pinned ? `Pinned to ${esc(t.pinned.version)}.` : ""} Works with ${esc((t.works_with || []).join(", "))}.</p>
           <button class="btn ghost" id="howto">How to add it to your AI assistant</button>
           <button class="btn ghost" id="report">Report a problem</button>
+          <a class="btn ghost small" href="#/review/${esc(t.slug)}">Review this tool (reviewers)</a>
           ${pinnedLink ? `<a class="btn ghost small" href="${esc(pinnedLink)}" target="_blank" rel="noopener">View the source on GitHub ↗</a>` : `<p class="fine">Source: ${esc(f["Link"] || "not public yet")}</p>`}
         </aside>
       </div>
@@ -353,7 +354,7 @@
       ["2", "Short card arrives", "Through the form on this site, or a pull request. A steward converts form answers into a card.", "Author or steward", ""],
       ["3", "Automatic checks", "The field check confirms required fields. Secret and code scanning run on every pull request.", "GitHub Actions", "auto"],
       ["4", "Safety screen", "A steward reads every file and writes the listing record: tier Screened, pinned version.", "WG-19 steward", "people"],
-      ["5", "Scoring", "A reviewer runs the tool on WG-20 gold data, applies the checklists, consults a group if a flag trips.", "WG-19 reviewer + groups", "people"],
+      ["5", "Scoring", "A reviewer runs the tool on WG-20 gold data and submits the scorecard form; an automation turns it into a pull request.", "WG-19 reviewer + groups", "people"],
       ["6", "Site rebuilds", "The build script reads every card and listing record, builds the zips and regenerates this site.", "GitHub Actions", "auto"]
     ];
     $("#main").innerHTML = `<section class="hero"><div class="wrap"><h1>Behind the scenes</h1><p class="lead">The site researchers see is generated from files in a GitHub repository. Researchers never need to touch GitHub; contributors and reviewers can, but don't have to.</p></div></section>
@@ -390,8 +391,10 @@
           │&nbsp;&nbsp; └── <a href="${esc(blob("prototype/pipeline.json"))}" target="_blank" rel="noopener">pipeline.json</a> <span class="c"># scorecard rows, coming soon</span><br>
           ├── scripts/<br>
           │&nbsp;&nbsp; ├── <a href="${esc(blob("scripts/validate_tool_card.py"))}" target="_blank" rel="noopener">validate_tool_card.py</a> <span class="c"># the field check</span><br>
-          │&nbsp;&nbsp; └── <a href="${esc(blob("scripts/build_site.py"))}" target="_blank" rel="noopener" class="new">build_site.py</a> <span class="c"># builds this site's data</span><br>
-          ├── <a href="${esc(tree(".github/ISSUE_TEMPLATE"))}" target="_blank" rel="noopener">.github/ISSUE_TEMPLATE/</a> <span class="c"># submission form</span><br>
+          │&nbsp;&nbsp; ├── <a href="${esc(blob("scripts/build_site.py"))}" target="_blank" rel="noopener" class="new">build_site.py</a> <span class="c"># builds this site's data</span><br>
+          │&nbsp;&nbsp; └── <a href="${esc(blob("scripts/scorecard_from_issue.py"))}" target="_blank" rel="noopener" class="new">scorecard_from_issue.py</a> <span class="c"># reads a scorecard form</span><br>
+          ├── <a href="${esc(tree(".github/ISSUE_TEMPLATE"))}" target="_blank" rel="noopener">.github/ISSUE_TEMPLATE/</a> <span class="c"># submission + <span class="new">scorecard</span> forms</span><br>
+          ├── <a href="${esc(tree(".github/workflows"))}" target="_blank" rel="noopener">.github/workflows/</a> <span class="c"># <span class="new">scorecard → pull request</span></span><br>
           └── <a href="${esc(tree("docs"))}" target="_blank" rel="noopener" class="new">docs/</a> <span class="c"># this site (GitHub Pages)</span>
         </div>
         <p style="font-size:.88rem;color:var(--muted);margin-top:8px">Orange items were added for this prototype.</p>
@@ -414,19 +417,121 @@
       .catch(() => { $("#cardsrc").textContent = "Open the file on GitHub to see the card source."; });
   }
 
+  /* ---------- review a tool (reviewer scorecard via GitHub issue form) ---------- */
+  function review(slug) {
+    const formUrl = `https://github.com/${REPO}/issues/new?template=scorecard-review.yml`;
+    const t = DATA.tools.find((x) => x.slug === slug) || DATA.tools.find((x) => x.tier === "Screened") || DATA.tools[0];
+    const live = DATA.dimensions.filter((d) => d.live);
+    const order = ["wg19", "gold", "quality", "privacy"];
+    const dims = order.map((k) => live.find((d) => d.key === k)).filter(Boolean);
+    const levels = (k) => (k === "gold" ? ["Good", "Mixed", "Low", "No dataset yet"] : ["Good", "Mixed", "Low"]);
+    const ph = { wg19: "5 of 5", gold: "0.68 agreement", quality: "3 of 4", privacy: "4 of 4" };
+    const prior = (k, f) => (t.scores && t.scores[k] ? t.scores[k][f] : "");
+    const lvlName = { good: "Good", mixed: "Mixed", low: "Low", na: "No dataset yet" };
+
+    $("#main").innerHTML = `<section class="hero"><div class="wrap"><h1>Review a tool</h1><p class="lead">Reviewers record a scorecard in a web form on GitHub. No files, no git: submitting the form opens a pull request that updates the tool's listing record, and a steward merges it.</p></div></section>
+    <section class="block"><div class="wrap"><div class="tbody" style="margin-top:0">
+      <div>
+        <div class="panel">
+          <h2>Scorecard form <span class="example-tag">PREVIEW</span></h2>
+          <p style="font-size:.93rem;color:var(--muted)">These are the same questions as the real GitHub form. Try it here to see what your answers turn into.</p>
+          <form class="form" id="rvf">
+            <div><label for="rv-tool">Tool</label><select id="rv-tool">${DATA.tools.map((x) => `<option value="${esc(x.slug)}"${x.slug === t.slug ? " selected" : ""}>${esc(x.title)}</option>`).join("")}</select></div>
+            <div><label for="rv-ver">Version tested <small>Must match the pinned version</small></label><input id="rv-ver" value="${esc(t.pinned ? t.pinned.version : "")}"></div>
+            <div class="full"><label for="rv-model">Model tested</label><input id="rv-model" placeholder="Claude Sonnet 4.5" value="${esc(t.scored ? t.scored.model : "")}"></div>
+            ${dims.map((d) => `
+              <fieldset class="full dimset"><legend><span class="pill wg">${esc(d.group)}</span> ${esc(d.label)}</legend>
+                <p class="dimwhat">${esc(d.what)}</p>
+                ${d.key === "gold" ? `<div class="full"><label for="rv-gold-ds">Gold-standard dataset used</label><input id="rv-gold-ds" placeholder="WG-20 dataset slice, or None for this task"></div>` : ""}
+                <div class="dimrow">
+                  <div><label for="rv-${d.key}-r">Result</label><input id="rv-${d.key}-r" placeholder="${esc(ph[d.key] || "")}" value="${esc(prior(d.key, "result"))}"></div>
+                  <div><label for="rv-${d.key}-l">Level</label><select id="rv-${d.key}-l">${levels(d.key).map((l) => `<option${lvlName[prior(d.key, "level")] === l ? " selected" : ""}>${esc(l)}</option>`).join("")}</select></div>
+                </div>
+                <div><label for="rv-${d.key}-n">Note <small>One sentence a researcher would understand. Shown on the tool page.</small></label><textarea id="rv-${d.key}-n">${esc(prior(d.key, "note"))}</textarea></div>
+              </fieldset>`).join("")}
+            <div class="full"><label for="rv-cons">Standards groups consulted <small>If a flag tripped: who you asked and what they said</small></label><textarea id="rv-cons"></textarea></div>
+            <div><label for="rv-dec">Decision</label><select id="rv-dec"><option>Publish scorecard</option><option>Changes requested</option><option>Decline</option></select></div>
+            <div class="full check"><input id="rv-c1" type="checkbox" required><label for="rv-c1" style="font-weight:500">I ran the tool myself on the version and model above.</label></div>
+            <div class="full check"><input id="rv-c2" type="checkbox"><label for="rv-c2" style="font-weight:500">For a tool from outside OUR.ai, the author has seen these scores.</label></div>
+            <div class="full" style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn primary" type="submit">Preview what this creates</button><a class="btn ghost" href="${esc(formUrl)}" target="_blank" rel="noopener">Open the real form on GitHub ↗</a></div>
+          </form>
+          <div id="rvout"></div>
+        </div>
+      </div>
+      <div>
+        <div class="panel"><h2>How a review works</h2>
+          <ol class="next-steps">
+            <li><strong>Pick a Screened tool</strong> from the queue, and check its pinned version.</li>
+            <li><strong>Run it</strong> on the WG-20 gold-standard slice for its task, and work through the checklists.</li>
+            <li><strong>Consult if a flag trips.</strong> Ask the standards group in Circle or by email. No answer in ten working days means you decide and say so.</li>
+            <li><strong>Fill in the form</strong> on GitHub. It's a web form; you need a free GitHub account and a place in the reviewer pool.</li>
+            <li><strong>An automation opens a pull request</strong> that updates the listing record and rebuilds the site data. A steward checks and merges it, and the scorecard goes live.</li>
+          </ol>
+        </div>
+        <div class="panel"><h2>Behind the form</h2>
+          <ul style="font-size:.9rem">
+            <li><a href="${esc(blob(".github/ISSUE_TEMPLATE/scorecard-review.yml"))}" target="_blank" rel="noopener">The form's questions</a></li>
+            <li><a href="${esc(blob("scripts/scorecard_from_issue.py"))}" target="_blank" rel="noopener">The script that reads a submitted form</a></li>
+            <li><a href="${esc(blob(".github/workflows/scorecard-from-issue.yml"))}" target="_blank" rel="noopener">The automation that opens the pull request</a></li>
+          </ul>
+          <p class="fine" style="font-size:12.5px;color:var(--muted);margin:0">The real form appears on GitHub once this prototype is merged into the main branch. Until then the button opens a blank issue.</p>
+        </div>
+      </div>
+    </div></div></section>`;
+
+    $("#rv-tool").addEventListener("change", (e) => { location.hash = "#/review/" + e.target.value; });
+    $("#rvf").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const val = (id) => ($("#" + id) ? $("#" + id).value.trim() : "");
+      const tool = DATA.tools.find((x) => x.slug === val("rv-tool"));
+      const pinned = tool.pinned ? tool.pinned.version : "";
+      const errs = [];
+      if (pinned && val("rv-ver") !== pinned) errs.push(`Version tested (${val("rv-ver") || "blank"}) doesn't match the pinned version (${pinned}).`);
+      if (!val("rv-model")) errs.push("Model tested is required.");
+      const scores = {};
+      dims.forEach((d) => {
+        const lvl = { "Good": "good", "Mixed": "mixed", "Low": "low", "No dataset yet": "na" }[val(`rv-${d.key}-l`)];
+        let r = val(`rv-${d.key}-r`); if (lvl === "na" && !r) r = "No dataset yet";
+        if (!r) errs.push(`${d.label}: result is required.`);
+        let note = val(`rv-${d.key}-n`).replace(/\s+/g, " ");
+        if (d.key === "gold" && val("rv-gold-ds") && lvl !== "na") note = (note + ` Dataset: ${val("rv-gold-ds")}.`).trim();
+        scores[d.key] = { result: r, level: lvl, note };
+      });
+      if (errs.length) {
+        $("#rvout").innerHTML = `<div class="warnbox" style="margin-top:18px"><strong>The automation would stop and comment on the issue:</strong><ul style="margin:.4em 0 0">${errs.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>`;
+        return;
+      }
+      const dec = val("rv-dec");
+      const before = { tier: tool.tier, scored: tool.scored, scores: tool.scores };
+      const after = dec === "Publish scorecard"
+        ? { tier: "Scored", scored: { by: "@your-github-name", date: new Date().toISOString().slice(0, 10), model: val("rv-model"), version: val("rv-ver"), issue: 12, ...(val("rv-cons") ? { consults: val("rv-cons").replace(/\s+/g, " ") } : {}) }, scores }
+        : null;
+      const fmt = (o) => JSON.stringify(o, null, 2);
+      $("#rvout").innerHTML = `<h3 style="margin-top:22px">What happens when you submit</h3>
+        <ol class="next-steps" style="margin-top:12px">
+          <li>GitHub creates issue <strong>#12 "[Scorecard]: ${esc(tool.slug)}"</strong> with your answers.</li>
+          ${after ? `<li>The automation updates <code>${esc(tool.listing_path)}</code> and opens pull request <strong>"Scorecard: ${esc(tool.slug)}"</strong>:</li>` : `<li>Your decision is "${esc(dec)}", so the listing record stays as it is and the issue becomes the record of the review.</li>`}
+        </ol>
+        ${after ? `<div class="two"><div class="file"><header><b>Before</b></header><pre>${esc(fmt(before))}</pre></div><div class="file"><header><b>After</b></header><pre>${esc(fmt(after))}</pre></div></div>
+        <div class="okbox"><strong>Prototype:</strong> nothing was sent. Once a steward merges the pull request, the tool page shows this scorecard and the tool moves to Scored.</div>` : ""}`;
+      $("#rvout").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  }
+
   /* ---------- router ---------- */
   function route() {
     const h = location.hash || "#/";
     const parts = h.replace(/^#\/?/, "").split("/");
-    const nav = { "": "home", tool: "home", "how-we-check": "how", submit: "submit", "behind-the-scenes": "behind" }[parts[0]] || "home";
+    const nav = { "": "home", tool: "home", "how-we-check": "how", submit: "submit", review: "review", "behind-the-scenes": "behind" }[parts[0]] || "home";
     document.querySelectorAll("[data-nav]").forEach((a) => { if (a.dataset.nav === nav) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
     $("#navlinks").classList.remove("open");
     if (parts[0] === "tool") tool(parts[1]);
     else if (parts[0] === "how-we-check") how();
     else if (parts[0] === "submit") submit();
     else if (parts[0] === "behind-the-scenes") behind();
+    else if (parts[0] === "review") review(parts[1]);
     else home();
-    const title = { home: "Tools", how: "How we check", submit: "Share a tool", behind: "Behind the scenes" }[nav];
+    const title = { home: "Tools", how: "How we check", submit: "Share a tool", review: "Review a tool", behind: "Behind the scenes" }[nav];
     const t = parts[0] === "tool" && DATA.tools.find((x) => x.slug === parts[1]);
     document.title = `${t ? t.title : title} · OUR.ai Research Tools (prototype)`;
     if (!(parts[0] === "" && h.includes("q="))) window.scrollTo(0, 0);

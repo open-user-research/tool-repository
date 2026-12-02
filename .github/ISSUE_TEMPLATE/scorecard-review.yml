@@ -1,0 +1,152 @@
+name: Scorecard review
+description: Record a reviewer's scorecard for a listed tool. An automation turns it into a pull request that updates the tool's listing record.
+title: "[Scorecard]: "
+labels: ["scorecard"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Fill this in after you have run the tool. You don't need to edit any files: when you submit, an automation opens a pull request that updates the tool's listing record, and a WG-19 steward merges it.
+
+        **Results** are short ("5 of 5", "0.68 agreement"). **Notes** say why, in a sentence a researcher would understand. They appear on the public tool page.
+
+  - type: input
+    id: tool
+    attributes:
+      label: Tool ID
+      description: The last part of the tool's page address, for example `survey-planning`.
+      placeholder: survey-planning
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Version tested
+      description: Must match the pinned version on the tool page.
+      placeholder: v1.0.0
+    validations:
+      required: true
+
+  - type: input
+    id: model
+    attributes:
+      label: Model tested
+      placeholder: Claude Sonnet 4.5
+    validations:
+      required: true
+
+  - type: markdown
+    attributes:
+      value: "## WG-20 · Tested on gold-standard data"
+
+  - type: input
+    id: gold_dataset
+    attributes:
+      label: Gold-standard dataset used
+      description: The WG-20 dataset slice you ran the tool on, or "None for this task".
+  - type: input
+    id: gold_result
+    attributes:
+      label: Gold-standard result
+      placeholder: 0.68 agreement
+  - type: dropdown
+    id: gold_level
+    attributes:
+      label: Gold-standard level
+      options: [Good, Mixed, Low, No dataset yet]
+    validations:
+      required: true
+  - type: textarea
+    id: gold_note
+    attributes:
+      label: Gold-standard note
+
+  - type: markdown
+    attributes:
+      value: "## WG-19 · Basics (runs as described, licensed, no participant data or company IP)"
+  - type: input
+    id: wg19_result
+    attributes:
+      label: Basics result
+      placeholder: 5 of 5
+    validations:
+      required: true
+  - type: dropdown
+    id: wg19_level
+    attributes:
+      label: Basics level
+      options: [Good, Mixed, Low]
+    validations:
+      required: true
+  - type: textarea
+    id: wg19_note
+    attributes:
+      label: Basics note
+
+  - type: markdown
+    attributes:
+      value: "## WG-05 · Output quality"
+  - type: input
+    id: quality_result
+    attributes:
+      label: Output quality result
+      placeholder: 3 of 4
+    validations:
+      required: true
+  - type: dropdown
+    id: quality_level
+    attributes:
+      label: Output quality level
+      options: [Good, Mixed, Low]
+    validations:
+      required: true
+  - type: textarea
+    id: quality_note
+    attributes:
+      label: Output quality note
+
+  - type: markdown
+    attributes:
+      value: "## WG-14 · Data privacy"
+  - type: input
+    id: privacy_result
+    attributes:
+      label: Data privacy result
+      placeholder: 4 of 4
+    validations:
+      required: true
+  - type: dropdown
+    id: privacy_level
+    attributes:
+      label: Data privacy level
+      options: [Good, Mixed, Low]
+    validations:
+      required: true
+  - type: textarea
+    id: privacy_note
+    attributes:
+      label: Data privacy note
+
+  - type: textarea
+    id: consults
+    attributes:
+      label: Standards groups consulted
+      description: If a flag tripped, which group you asked, what they said, or "No answer within ten working days; reviewer decided".
+
+  - type: dropdown
+    id: decision
+    attributes:
+      label: Decision
+      options: [Publish scorecard, Changes requested, Decline]
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Before you submit
+      options:
+        - label: I ran the tool myself on the version and model above.
+          required: true
+        - label: For a tool from outside OUR.ai, the author has seen these scores.

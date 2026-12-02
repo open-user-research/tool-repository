@@ -11,6 +11,7 @@ A working prototype of the researcher-facing site for the OUR.ai tool repository
 | `tools/*.md`, `prototype/cards/*.md` | The tool's author | The tool card: what it does, how to use it, where data goes |
 | `prototype/listings/*.json` | WG-19 | The listing record: tier (Screened or Scored), pinned version, who screened and scored it, the scorecard |
 | `prototype/pipeline.json` | WG-19 | Scorecard rows (one per standards group) and "coming soon" tools |
+| `.github/ISSUE_TEMPLATE/scorecard-review.yml`, `scripts/scorecard_from_issue.py`, `.github/workflows/scorecard-from-issue.yml` | Reviewers (form) | A reviewer submits the scorecard as a GitHub issue form; the workflow updates the listing record and opens a pull request for a steward to merge. The form only appears on GitHub after this is merged to `main`, and the repo must allow Actions to create pull requests. |
 | `scripts/build_site.py` | | Reads the cards and listing records and writes `docs/data/catalog.json` |
 | `docs/` | | The static site, which renders `catalog.json` |
 
