@@ -32,5 +32,10 @@
     "date": "2026-11-28"
   },
   "scored": null,
-  "scores": {}
+  "scores": {},
+  "get": {
+    "kind": "external",
+    "url": "https://github.com/renaissancerachel/uxr-synthesis-skills",
+    "label": "Get it on the author's GitHub"
+  }
 }

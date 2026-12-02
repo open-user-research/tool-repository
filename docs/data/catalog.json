@@ -1,6 +1,6 @@
 {
- "built_at": "2026-12-02 21:08 UTC",
- "commit": "be0ae06",
+ "built_at": "2026-12-02 21:18 UTC",
+ "commit": "a638ce7",
  "branch": "claude/project-thread-v5k8y7",
  "tools": [
   {
@@ -84,6 +84,10 @@
      "level": "mixed",
      "note": "Recommends a local model but doesn't say which hosted providers are acceptable for participant data."
     }
+   },
+   "get": {
+    "kind": "unavailable",
+    "why": "WG-01's playbook is still a draft, so these prompts aren't public yet."
    },
    "slug": "qual-coding-prompts",
    "listing_path": "prototype/listings/qual-coding-prompts.json"
@@ -175,6 +179,21 @@
      "note": "Asks for aggregate figures only and says so up front."
     }
    },
+   "get": {
+    "kind": "download",
+    "file": "downloads/survey-planning-1.0.0.zip",
+    "source": "https://github.com/open-user-research/wg04-quant-skills/tree/f30cba3/survey-planning"
+   },
+   "try": {
+    "prompt": "Our product telemetry shows how many active accounts completed a CSV export last month, and completion dropped 14%. Leadership wants us to launch a survey this week asking users why exporting feels difficult and which export bug hurt them most, though we haven't done qualitative research on the new export flow yet. Can you draft the survey?",
+    "look_for": [
+     "It shouldn't just write the survey. The export counts are already in your logs, and the reasons people struggle aren't known yet.",
+     "It should suggest watching 6 to 8 people try to export, or reading support tickets, before writing closed questions.",
+     "It may offer a short 2 to 3 question in-product prompt in the meantime.",
+     "It should warn that a survey can't prove a release caused the drop."
+    ],
+    "note": "From the skill's own test cases. The scenario is fictional, so it's safe to paste anywhere."
+   },
    "slug": "survey-planning",
    "listing_path": "prototype/listings/survey-planning.json"
   },
@@ -234,6 +253,10 @@
    },
    "scored": null,
    "scores": {},
+   "get": {
+    "kind": "unavailable",
+    "why": "WG-01's playbook is still a draft, so these prompts aren't public yet."
+   },
    "slug": "claim-map-prompts",
    "listing_path": "prototype/listings/claim-map-prompts.json"
   },
@@ -303,6 +326,20 @@
    },
    "scored": null,
    "scores": {},
+   "get": {
+    "kind": "download",
+    "file": "downloads/survey-suitability-gate-0.3.1-draft.zip",
+    "source": "https://github.com/open-user-research/wg04-quant-skills/tree/f30cba3/survey-suitability-gate"
+   },
+   "try": {
+    "prompt": "Conversion fell after size and contrast changed together. We only have a before-and-after dashboard. Survey users about which change caused the drop.",
+    "look_for": [
+     "It should refuse to promise that a survey can tell which change caused the drop.",
+     "It should point you to a design that can, such as an experiment that changes one thing at a time.",
+     "It may suggest a survey for how people experienced the change, alongside that design."
+    ],
+    "note": "From the skill's own test cases. The scenario is fictional, so it's safe to paste anywhere."
+   },
    "slug": "survey-suitability-gate",
    "listing_path": "prototype/listings/survey-suitability-gate.json"
   },
@@ -366,6 +403,11 @@
    },
    "scored": null,
    "scores": {},
+   "get": {
+    "kind": "external",
+    "url": "https://github.com/renaissancerachel/uxr-synthesis-skills",
+    "label": "Get it on the author's GitHub"
+   },
    "slug": "uxr-synthesis-skills",
    "listing_path": "prototype/listings/uxr-synthesis-skills.json"
   }

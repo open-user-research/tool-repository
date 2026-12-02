@@ -57,5 +57,20 @@
       "level": "good",
       "note": "Asks for aggregate figures only and says so up front."
     }
+  },
+  "get": {
+    "kind": "download",
+    "file": "downloads/survey-planning-1.0.0.zip",
+    "source": "https://github.com/open-user-research/wg04-quant-skills/tree/f30cba3/survey-planning"
+  },
+  "try": {
+    "prompt": "Our product telemetry shows how many active accounts completed a CSV export last month, and completion dropped 14%. Leadership wants us to launch a survey this week asking users why exporting feels difficult and which export bug hurt them most, though we haven't done qualitative research on the new export flow yet. Can you draft the survey?",
+    "look_for": [
+      "It shouldn't just write the survey. The export counts are already in your logs, and the reasons people struggle aren't known yet.",
+      "It should suggest watching 6 to 8 people try to export, or reading support tickets, before writing closed questions.",
+      "It may offer a short 2 to 3 question in-product prompt in the meantime.",
+      "It should warn that a survey can't prove a release caused the drop."
+    ],
+    "note": "From the skill's own test cases. The scenario is fictional, so it's safe to paste anywhere."
   }
 }

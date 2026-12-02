@@ -174,6 +174,31 @@
     </div>`;
   }
 
+  /* ---------- getting and trying a tool ---------- */
+  const FEEDBACK_URL = "https://www.figma.com/board/ce0clEH6WEVK2HqXfbvodm";
+  function getButton(t, isPrompt) {
+    const g = t.get || {};
+    if (g.kind === "download") return `<a class="btn primary" id="dl" href="${esc(g.file)}" download>Download skill (.zip)</a><p class="fine">Version ${esc((t.pinned && t.pinned.version) || "")}. <a href="${esc(g.source)}" target="_blank" rel="noopener">View the files on GitHub</a></p>`;
+    if (g.kind === "external") return `<a class="btn primary" href="${esc(g.url)}" target="_blank" rel="noopener">${esc(g.label || "Get it")} ↗</a><p class="fine">Hosted by its author. Follow the setup steps in their README.</p>`;
+    if (g.kind === "unavailable") return `<button class="btn primary" disabled>Not available yet</button><p class="fine">${esc(g.why)}</p>`;
+    return `<button class="btn primary" id="get">${isPrompt ? "Copy the prompts" : "Download skill"}</button>`;
+  }
+  function tryHTML(t) {
+    if (!t.try) return "";
+    return `<div class="panel tryit">
+      <h2>Try it in 10 minutes</h2>
+      <ol class="trysteps">
+        <li><strong>Download the skill</strong> with the button above.</li>
+        <li><strong>Add it to your AI assistant.</strong> <button class="linkbtn" onclick="document.getElementById('howto').click()">Step-by-step for Claude, ChatGPT, Gemini and Copilot</button></li>
+        <li><strong>Start a new chat and paste this:</strong>
+          <div class="trybox"><p id="try-prompt">${esc(t.try.prompt)}</p><button class="btn ghost small" id="copy-try">Copy</button></div>
+          <p class="fine">${esc(t.try.note || "")}</p></li>
+        <li><strong>Compare what you get with this:</strong><ul>${t.try.look_for.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></li>
+        <li><strong>Tell us how it went</strong> on the <a href="${FEEDBACK_URL}" target="_blank" rel="noopener">feedback board</a>: which assistant you used, what surprised you, and what it got wrong.</li>
+      </ol>
+    </div>`;
+  }
+
   /* ---------- tool page ---------- */
   function tool(slug) {
     const t = DATA.tools.find((x) => x.slug === slug);
@@ -198,7 +223,7 @@
           <p class="sum">${esc(t.summary)}</p>
         </div>
         <aside class="actions" aria-label="Get this tool">
-          <button class="btn primary" id="get">${isPrompt ? "Copy the prompts" : "Download skill"}</button>
+          ${getButton(t, isPrompt)}
           <button class="btn ghost" id="howto">How to add it to your AI assistant</button>
           <button class="btn ghost" id="report">Report a problem</button>
           <p class="fine">Works with ${esc((t.works_with || []).join(", ").replace("Any assistant", "any AI assistant"))}.</p>
@@ -206,6 +231,7 @@
       </div>
 
       <div class="tsimple">
+        ${tryHTML(t)}
         <div class="databox">
           <h2>How it handles your data</h2>
           <div class="flow three">
@@ -251,7 +277,14 @@
       </div>
     </div>`;
 
-    $("#get").addEventListener("click", () => getModal(t, isPrompt));
+    if ($("#get")) $("#get").addEventListener("click", () => getModal(t, isPrompt));
+    if ($("#dl")) $("#dl").addEventListener("click", () => setTimeout(() => installModal(t, isPrompt), 300));
+    const cp = $("#copy-try");
+    if (cp) cp.addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText(t.try.prompt); cp.textContent = "Copied"; }
+      catch (e) { const r = document.createRange(); r.selectNodeContents($("#try-prompt")); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); cp.textContent = "Selected: press Ctrl+C"; }
+      setTimeout(() => { cp.textContent = "Copy"; }, 2500);
+    });
     $("#howto").addEventListener("click", () => installModal(t, isPrompt));
     $("#report").addEventListener("click", () => reportModal(t));
   }

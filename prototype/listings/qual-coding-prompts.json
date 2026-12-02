@@ -54,5 +54,9 @@
       "level": "mixed",
       "note": "Recommends a local model but doesn't say which hosted providers are acceptable for participant data."
     }
+  },
+  "get": {
+    "kind": "unavailable",
+    "why": "WG-01's playbook is still a draft, so these prompts aren't public yet."
   }
 }

@@ -29,5 +29,9 @@
     "date": "2026-11-26"
   },
   "scored": null,
-  "scores": {}
+  "scores": {},
+  "get": {
+    "kind": "unavailable",
+    "why": "WG-01's playbook is still a draft, so these prompts aren't public yet."
+  }
 }
