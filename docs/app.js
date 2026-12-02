@@ -150,7 +150,7 @@
 
     const rows = liveDims().map((d) => {
       const r = t.scores && t.scores[d.key];
-      return `<tr><td class="dim"><b>${esc(d.label)}</b><span>${esc(d.group)}</span></td><td>${r ? `<span class="res ${esc(r.level)}">${esc(r.result)}</span><div class="note">${esc(r.note)}</div>` : `<span class="res none">Not tested yet</span>`}</td></tr>`;
+      return `<tr><td class="dim"><b>${esc(d.label)}</b><span class="anno" title="Prototype note, not part of the design">${esc(d.group)}</span></td><td>${r ? `<span class="res ${esc(r.level)}">${esc(r.result)}</span><div class="note">${esc(r.note)}</div>` : `<span class="res none">Not tested yet</span>`}</td></tr>`;
     }).join("");
     const coming = futureDims().map((d) => d.label.toLowerCase()).join(", ");
 
@@ -168,18 +168,28 @@
           <button class="btn primary" id="get">${isPrompt ? "Copy the prompts" : "Download skill"}</button>
           <button class="btn ghost" id="howto">How to add it to your AI assistant</button>
           <button class="btn ghost" id="report">Report a problem</button>
-          <p class="fine">Works with ${esc((t.works_with || []).join(", "))}.</p>
+          <p class="fine">Works with ${esc((t.works_with || []).join(", ").replace("Any assistant", "any AI assistant"))}.</p>
         </aside>
       </div>
 
       <div class="tsimple">
         <div class="databox">
-          <h2>Where your data goes</h2>
-          <div class="flow"><div><b>What you give it</b>${esc(f["Data it touches"] || "Not stated")}</div><span class="arrow" aria-hidden="true">→</span><div><b>Where it goes</b>${esc(f["Where data goes"] || "Not stated")}</div></div>
+          <h2>How it handles your data</h2>
+          <div class="flow three">
+            <div><b>You share with your AI</b>${esc(f["Data it touches"] || "Not stated")}</div>
+            <span class="arrow" aria-hidden="true">→</span>
+            <div><b>What this ${isPrompt ? "prompt set" : "skill"} does</b>${isPrompt
+              ? "Gives your AI assistant instructions. The prompts don't store or send anything themselves."
+              : "Loads into your AI assistant as instructions and runs there. Screening checked it has no code that sends your data anywhere else."}</div>
+            <span class="arrow" aria-hidden="true">→</span>
+            <div><b>Where it's processed</b>By the AI assistant you run it in, under that account's terms.${f["Where data goes"] ? `<span class="anote">Author's note: ${esc(f["Where data goes"])}</span>` : ""}</div>
+          </div>
+          <p class="orgrule"><strong>Your organization's rules come first.</strong> If you're not sure your assistant is approved for this kind of data, check before you use it.</p>
         </div>
 
         <div class="panel">
           <h2>Scorecard</h2>
+          <p class="anno block">Prototype note: every status, score, date and reviewer on this page is made up to show the format. No tool has been reviewed yet.</p>
           ${t.tier === "Screened"
             ? `<div class="screened-note"><strong>Screened for safety, not tested.</strong> Check its output carefully.</div>`
             : `<p class="scoremeta">Tested ${esc(fmtDate(t.scored.date))} on ${esc(t.scored.model)}. No overall pass mark; read the rows that matter to you.</p>`}
@@ -290,7 +300,7 @@
     </div></section>
     <section class="block soft"><div class="wrap">
       <div class="sec-head"><div><h2>The scorecard</h2><p>Each standards group owns one row. A row is added to every tool when that group publishes its standard.</p></div></div>
-      <div class="panel"><table class="score"><tbody>${DATA.dimensions.map((d) => `<tr class="${d.live ? "" : "future"}"><td class="dim"><b>${esc(d.label)}</b><span>${esc(d.group)}</span></td><td>${esc(d.what)}</td><td>${d.live ? `<span class="res good">In use</span>` : `<span class="res future">Coming</span>`}</td></tr>`).join("")}</tbody></table></div>
+      <div class="panel"><table class="score"><tbody>${DATA.dimensions.map((d) => `<tr class="${d.live ? "" : "future"}"><td class="dim"><b>${esc(d.label)}</b><span class="anno" title="Prototype note, not part of the design">${esc(d.group)}</span></td><td>${esc(d.what)}</td><td>${d.live ? `<span class="res good">In use</span>` : `<span class="res future">Coming</span>`}</td></tr>`).join("")}</tbody></table></div>
     </div></section>
     <section class="block"><div class="wrap two">
       <div class="panel"><h2>For reviewers</h2><p>Reviewers fill in a short scorecard form. Submitting it updates the tool's page once a steward approves.</p><a class="btn primary" href="#/review">Review a tool</a></div>
