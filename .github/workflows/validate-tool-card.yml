@@ -5,6 +5,7 @@ on:
     paths:
       - 'tools/**.md'
       - 'scripts/validate_tool_card.py'
+      - '.github/workflows/validate-tool-card.yml'
   workflow_dispatch:
 
 jobs:
