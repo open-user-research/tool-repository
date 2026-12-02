@@ -35,4 +35,4 @@ Open http://localhost:8000. Add `?view=back` to the URL, or use the Back stage t
 
 ## Filters
 
-The site filters on seven facets: research activity, method, what you get, data it uses, what the AI does, works with, and review. The vocabulary lives in `pipeline.json` under `facets`. In the prototype each tool's values sit in its listing record under `facets`. In the real library, the author would pick them from fixed lists on the tool card, and a steward would check them at screening. Values with no tools are still shown, as dashed chips, so gaps in coverage are visible.
+The site filters on seven facets: research activity, method, what you get, data it uses, what the AI does, works with, and review. The vocabulary lives in `pipeline.json` under `facets`. In the prototype each tool's values sit in its listing record under `facets`. In the real library, the author would pick them from fixed lists on the tool card, and a steward would check them at screening. Filters sit in a left rail, or a full-screen sheet on phones. Research activities with no tools yet are still listed, marked "coming" where a working group is building one, so gaps in coverage are visible.
