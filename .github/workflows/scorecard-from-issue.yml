@@ -1,0 +1,80 @@
+name: Scorecard review to pull request
+
+# When a reviewer submits the "Scorecard review" issue form, update the tool's
+# listing record, rebuild the site data, and open a pull request for a steward to merge.
+# Requires: Settings > Actions > General > "Allow GitHub Actions to create and approve pull requests".
+
+on:
+  issues:
+    types: [opened, edited]
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: scorecard-${{ github.event.issue.number }}
+  cancel-in-progress: true
+
+jobs:
+  scorecard:
+    if: contains(github.event.issue.labels.*.name, 'scorecard')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Only reviewers with repository access
+        if: ${{ !contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.issue.author_association) }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUMBER: ${{ github.event.issue.number }}
+        run: |
+          gh issue comment "$NUMBER" --repo "$GITHUB_REPOSITORY" --body "Thanks. Scorecards from people outside the reviewer pool aren't applied automatically; a WG-19 steward will look at this one."
+          exit 1
+
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Apply the scorecard to the listing record
+        id: apply
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
+        run: python3 scripts/scorecard_from_issue.py
+
+      - name: Rebuild site data
+        if: steps.apply.outputs.changed == 'true'
+        run: python3 scripts/build_site.py
+
+      - name: Open or update the pull request
+        if: steps.apply.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUMBER: ${{ github.event.issue.number }}
+          SLUG: ${{ steps.apply.outputs.slug }}
+          SUMMARY: ${{ steps.apply.outputs.summary }}
+        run: |
+          BRANCH="scorecard/issue-$NUMBER"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$BRANCH"
+          git add prototype/listings docs/data
+          git commit -m "Scorecard for $SLUG (from #$NUMBER)" -m "$SUMMARY"
+          git push --force origin "$BRANCH"
+          if [ -z "$(gh pr list --repo "$GITHUB_REPOSITORY" --head "$BRANCH" --json number --jq '.[0].number')" ]; then
+            gh pr create --repo "$GITHUB_REPOSITORY" --head "$BRANCH" --base "${{ github.event.repository.default_branch }}" \
+              --title "Scorecard: $SLUG" --body "$SUMMARY
+
+          Closes #$NUMBER. Generated from the reviewer's scorecard form; a WG-19 steward checks and merges."
+          fi
+          gh issue comment "$NUMBER" --repo "$GITHUB_REPOSITORY" --body "Scorecard applied: $SUMMARY A pull request is open for a steward to merge."
+
+      - name: Explain a form problem
+        if: failure() && steps.apply.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUMBER: ${{ github.event.issue.number }}
+        run: gh issue comment "$NUMBER" --repo "$GITHUB_REPOSITORY" --body "The scorecard couldn't be applied. Check the error in the Actions log, edit the issue, and it will run again."

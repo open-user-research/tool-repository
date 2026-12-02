@@ -1,0 +1,228 @@
+{
+  "dimensions": [
+    {
+      "key": "wg19",
+      "label": "Basics",
+      "group": "WG-19",
+      "what": "Runs as described, licensed, no participant data or company IP",
+      "live": true
+    },
+    {
+      "key": "gold",
+      "label": "Tested on gold-standard data",
+      "group": "WG-20",
+      "what": "Output compared with human answers on an open dataset",
+      "live": true
+    },
+    {
+      "key": "quality",
+      "label": "Output quality",
+      "group": "WG-05",
+      "what": "Accuracy claims are backed; failure modes are specific",
+      "live": true
+    },
+    {
+      "key": "privacy",
+      "label": "Data privacy",
+      "group": "WG-14",
+      "what": "Data fields match what the tool does; every service named",
+      "live": true
+    },
+    {
+      "key": "repro",
+      "label": "Reproducibility",
+      "group": "WG-06",
+      "what": "Someone else could rerun it and get comparable output",
+      "live": false
+    },
+    {
+      "key": "bias",
+      "label": "Bias and fairness",
+      "group": "WG-15",
+      "what": "Names the groups or contexts where results may skew",
+      "live": false
+    },
+    {
+      "key": "disclosure",
+      "label": "Disclosure and consent",
+      "group": "WG-16",
+      "what": "Says what to disclose about AI use, and when consent is needed",
+      "live": false
+    },
+    {
+      "key": "oversight",
+      "label": "Human oversight",
+      "group": "WG-21",
+      "what": "Says what a person must check before trusting the output",
+      "live": false
+    }
+  ],
+  "coming": [
+    {
+      "name": "Open-end codeframe builder",
+      "group": "WG-04",
+      "what": "Builds a codeframe from open-ended survey answers, with a validation step.",
+      "stage": "Spec in progress",
+      "activity": "Analyze quantitative"
+    },
+    {
+      "name": "Re-identification and PII screen",
+      "group": "WG-04",
+      "what": "Checks a dataset or report for re-identification risk before it's shared.",
+      "stage": "Idea",
+      "activity": "Share & protect"
+    },
+    {
+      "name": "Qualitative analysis prompts and agents",
+      "group": "WG-03",
+      "what": "Tested prompts and agents for AI-assisted qualitative analysis, built on WG-03's rigor framework.",
+      "stage": "Planning",
+      "activity": "Analyze qualitative"
+    },
+    {
+      "name": "Agentic workflow templates",
+      "group": "WG-17",
+      "what": "Ready-to-adapt multi-step research workflows, with guidance on when not to automate.",
+      "stage": "Collecting case studies",
+      "activity": "End-to-end workflows"
+    },
+    {
+      "name": "Prompt library and swap test",
+      "group": "WG-01",
+      "what": "The full Playbook prompt library, plus a test for moving a workflow between Claude, ChatGPT, Gemini or a local model.",
+      "stage": "Drafting",
+      "activity": "End-to-end workflows"
+    },
+    {
+      "name": "Synthetic-user evaluation",
+      "group": "WG-18",
+      "what": "A way to judge when synthetic users or digital twins can and can't stand in for real participants.",
+      "stage": "Exploring",
+      "activity": "Collect data"
+    }
+  ],
+  "guides": [
+    {
+      "name": "End-to-end research workflow playbook",
+      "group": "WG-01",
+      "what": "Five chapters from planning to reporting, each step split into what you do, what AI does and what you verify."
+    },
+    {
+      "name": "Agentic workflows for user research",
+      "group": "WG-17",
+      "what": "A plain-language guide to whether AI agents can help your work, and how to start."
+    }
+  ],
+  "facets": {
+    "activity": {
+      "label": "Research activity",
+      "values": [
+        "Plan & design",
+        "Recruit & screen",
+        "Collect data",
+        "Analyze qualitative",
+        "Analyze quantitative",
+        "Synthesize & report",
+        "Share & protect",
+        "End-to-end workflows"
+      ]
+    },
+    "method": {
+      "label": "Method",
+      "values": [
+        "Qualitative",
+        "Survey & quant",
+        "Mixed methods",
+        "Synthetic & AI-moderated"
+      ]
+    },
+    "format": {
+      "label": "Type",
+      "values": [
+        "Prompts",
+        "Skill",
+        "Agent or workflow",
+        "Checker",
+        "Dataset",
+        "Guide"
+      ]
+    },
+    "data": {
+      "label": "Data it uses",
+      "values": [
+        "No participant data",
+        "Aggregate or de-identified",
+        "Participant data"
+      ]
+    },
+    "role": {
+      "label": "What the AI does",
+      "values": [
+        "Drafts, you decide",
+        "Checks your work",
+        "Runs steps for you",
+        "Stands in for participants"
+      ]
+    },
+    "works": {
+      "label": "Works with",
+      "values": [
+        "Any assistant",
+        "Claude",
+        "ChatGPT",
+        "Gemini",
+        "Cursor",
+        "Codex",
+        "Local model"
+      ]
+    },
+    "review": {
+      "label": "Review",
+      "values": [
+        "Scored",
+        "Screened",
+        "Made in OUR.ai"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "name": "Plan",
+      "blurb": "Scope the question, choose a method, design the study.",
+      "activities": [
+        "Plan & design",
+        "Recruit & screen"
+      ]
+    },
+    {
+      "name": "Collect",
+      "blurb": "Run sessions and gather data.",
+      "activities": [
+        "Collect data"
+      ]
+    },
+    {
+      "name": "Analyze",
+      "blurb": "Code, count and make sense of what you gathered.",
+      "activities": [
+        "Analyze qualitative",
+        "Analyze quantitative"
+      ]
+    },
+    {
+      "name": "Report & share",
+      "blurb": "Turn findings into claims others can check, and share them safely.",
+      "activities": [
+        "Synthesize & report",
+        "Share & protect"
+      ]
+    },
+    {
+      "name": "Whole study",
+      "blurb": "Workflows that run across several stages.",
+      "activities": [
+        "End-to-end workflows"
+      ]
+    }
+  ]
+}

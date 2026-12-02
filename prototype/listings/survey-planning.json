@@ -1,0 +1,82 @@
+{
+  "card": "prototype/cards/survey-planning.md",
+  "tier": "Scored",
+  "made_in_ourai": true,
+  "group": "WG-04",
+  "facets": {
+    "activity": [
+      "Plan & design"
+    ],
+    "method": [
+      "Survey & quant"
+    ],
+    "format": "Skill",
+    "data": "Aggregate or de-identified",
+    "role": "Drafts, you decide"
+  },
+  "kind": "Skill",
+  "works_with": [
+    "Claude",
+    "ChatGPT",
+    "Cursor",
+    "Codex"
+  ],
+  "pinned": {
+    "version": "v1.0.0",
+    "repo": "open-user-research/wg04-quant-skills",
+    "path": "survey-planning",
+    "date": "2026-11-06"
+  },
+  "screened": {
+    "by": "WG-19 steward",
+    "date": "2026-11-24"
+  },
+  "scored": {
+    "by": "WG-19 reviewer",
+    "date": "2026-12-01",
+    "model": "Claude Sonnet 4.5"
+  },
+  "scores": {
+    "wg19": {
+      "result": "5 of 5",
+      "level": "good",
+      "note": "Runs from the How to start steps in under 15 minutes; licensed; fictional examples only."
+    },
+    "gold": {
+      "result": "No dataset yet",
+      "level": "na",
+      "note": "WG-20 has no gold-standard dataset for survey planning. Checked against the package's own 15 evaluation cases instead."
+    },
+    "quality": {
+      "result": "3 of 4",
+      "level": "mixed",
+      "note": "Accuracy claims rest on mocked runs, not live runs across models."
+    },
+    "privacy": {
+      "result": "4 of 4",
+      "level": "good",
+      "note": "Asks for aggregate figures only and says so up front."
+    }
+  },
+  "get": {
+    "kind": "download",
+    "file": "downloads/survey-planning-1.0.0.zip",
+    "source": "https://github.com/open-user-research/wg04-quant-skills/tree/f30cba3/survey-planning"
+  },
+  "try": {
+    "prompt": "Our product telemetry shows how many active accounts completed a CSV export last month, and completion dropped 14%. Leadership wants us to launch a survey this week asking users why exporting feels difficult and which export bug hurt them most, though we haven't done qualitative research on the new export flow yet. Can you draft the survey?",
+    "look_for": [
+      "It shouldn't just write the survey. The export counts are already in your logs, and the reasons people struggle aren't known yet.",
+      "It should suggest watching 6 to 8 people try to export, or reading support tickets, before writing closed questions.",
+      "It may offer a short 2 to 3 question in-product prompt in the meantime.",
+      "It should warn that a survey can't prove a release caused the drop."
+    ],
+    "note": "From the skill's own test cases. The scenario is fictional, so it's safe to paste anywhere.",
+    "check": [
+      "Redo any sample-size or response-rate maths it gives you, or ask it to show the working.",
+      "Look up any source it cites. Skills can still invent references.",
+      "Try your questions on 3 to 5 real people before you launch."
+    ],
+    "escalate": "the result will drive a big decision, you need to compare subgroups, or someone wants to claim a change caused an effect."
+  }
+}

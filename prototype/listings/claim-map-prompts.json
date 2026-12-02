@@ -1,0 +1,37 @@
+{
+  "card": "prototype/cards/claim-map-prompts.md",
+  "tier": "Screened",
+  "made_in_ourai": true,
+  "group": "WG-01",
+  "facets": {
+    "activity": [
+      "Synthesize & report"
+    ],
+    "method": [
+      "Qualitative"
+    ],
+    "format": "Prompts",
+    "data": "Participant data",
+    "role": "Checks your work"
+  },
+  "kind": "Prompt pack",
+  "works_with": [
+    "Any assistant"
+  ],
+  "pinned": {
+    "version": "Playbook draft, 2 Nov 2026",
+    "repo": null,
+    "path": null,
+    "date": "2026-11-02"
+  },
+  "screened": {
+    "by": "WG-19 steward",
+    "date": "2026-11-26"
+  },
+  "scored": null,
+  "scores": {},
+  "get": {
+    "kind": "unavailable",
+    "why": "WG-01's playbook is still a draft, so these prompts aren't public yet."
+  }
+}
