@@ -31,6 +31,9 @@ tool-repository/
 ├── CONTRIBUTING.md           # WG-19 contribution guide (v0.2) and 12-item reviewer checklist
 ├── TOOL_CARD_TEMPLATE.md     # Blank 27-field tool card template (16 required ★ fields)
 ├── LICENSE                   # MIT License (code/scripts) + CC BY 4.0 notice (cards/docs)
+├── .github/
+│   └── workflows/
+│       └── validate-tool-card.yml # Runs the validator on PRs that touch tool cards
 ├── tools/                    # Published and example tool cards
 │   ├── uxr-synthesis-skills.md
 │   └── survey-suitability-gate.md
