@@ -23,6 +23,20 @@ Quick steps:
 3. Fill in all 16 required fields (marked `★`).
 4. Open a Pull Request (or submit via the [Tool Card Submission issue template](.github/ISSUE_TEMPLATE/submit-tool-card.yml)). An automated check verifies that all required `★` fields are present before reviewer sign-off.
 
+## Proposed Research Workflow Categories (MVP)
+
+Tool cards will be organised by the research stage they support:
+
+- `01-study-planning-design` — Research framing, method selection, and study design.
+- `02-data-collection` — Gathering research data.
+- `03-synthesis-analysis` — Analysing and synthesising research data.
+- `04-reporting-storytelling` — Communicating findings and insights.
+- `09-cross-stage` — Tools supporting two or more research stages.
+
+Research methods (e.g. surveys, interviews, usability testing) will be used as searchable tags rather than separate folders.
+
+These are proposed categories for the MVP. Existing tool cards remain in their current locations until the structure is implemented.
+
 ## Repository Structure
 
 ```text
