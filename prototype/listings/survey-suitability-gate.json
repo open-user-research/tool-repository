@@ -1,0 +1,55 @@
+{
+  "card": "tools/survey-suitability-gate.md",
+  "tier": "Screened",
+  "made_in_ourai": true,
+  "group": "WG-04",
+  "facets": {
+    "activity": [
+      "Plan & design"
+    ],
+    "method": [
+      "Survey & quant"
+    ],
+    "format": "Checker",
+    "data": "No participant data",
+    "role": "Checks your work"
+  },
+  "kind": "Skill",
+  "works_with": [
+    "Claude",
+    "ChatGPT",
+    "Cursor",
+    "Codex"
+  ],
+  "pinned": {
+    "version": "v0.3.1-draft",
+    "repo": "open-user-research/wg04-quant-skills",
+    "path": "survey-suitability-gate",
+    "date": "2026-10-25"
+  },
+  "screened": {
+    "by": "WG-19 steward",
+    "date": "2026-11-24"
+  },
+  "scored": null,
+  "scores": {},
+  "get": {
+    "kind": "download",
+    "file": "downloads/survey-suitability-gate-0.3.1-draft.zip",
+    "source": "https://github.com/open-user-research/wg04-quant-skills/tree/f30cba3/survey-suitability-gate"
+  },
+  "try": {
+    "prompt": "Conversion fell after size and contrast changed together. We only have a before-and-after dashboard. Survey users about which change caused the drop.",
+    "look_for": [
+      "It should refuse to promise that a survey can tell which change caused the drop.",
+      "It should point you to a design that can, such as an experiment that changes one thing at a time.",
+      "It may suggest a survey for how people experienced the change, alongside that design."
+    ],
+    "note": "From the skill's own test cases. The scenario is fictional, so it's safe to paste anywhere.",
+    "check": [
+      "Read its reasons, not just its verdict. Do they match your actual situation?",
+      "If it says a survey won't work, ask what would, and why."
+    ],
+    "escalate": "it says not to run a survey and you're under pressure to run one anyway."
+  }
+}

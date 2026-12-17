@@ -1,0 +1,652 @@
+{
+ "built_at": "2026-12-02 21:29 UTC",
+ "commit": "d5ed831",
+ "branch": "claude/project-thread-v5k8y7",
+ "tools": [
+  {
+   "title": "Codebook and Coding Prompts",
+   "summary": "A set of copyable prompts for AI-assisted qualitative coding where the model drafts and a person decides: open coding, a codebook checkpoint with a second model, coding at scale, and an audit sample.",
+   "card_note": "Draft card written by WG-19 from the WG-01 Playbook draft (Chapter III, step B2), for the site prototype. Not yet reviewed by the authors.",
+   "fields": {
+    "Research task": "Analyze qualitative data: build and approve a codebook, then code a corpus",
+    "Tool type": "Prompt pack (four prompts, works in any assistant)",
+    "Author(s)": "OUR.ai WG-01 (Playbook, Chapter III)",
+    "Link": "WG-01 Playbook draft (not yet public)",
+    "Model tested": "Not stated",
+    "Last checked": "2026-11-02",
+    "Evaluation": "Written from working-group practice and published studies; not yet tested as a tool.",
+    "Data it touches": "Participant data (interview transcripts and excerpts)",
+    "Where data goes": "Sent to whichever AI model you paste the prompts into. The playbook recommends a local model for sensitive data.",
+    "License": "Not stated",
+    "Permission to share": "Not stated",
+    "Maintainer": "OUR.ai WG-01",
+    "Status": "Draft"
+   },
+   "sections": {
+    "Intended use": "<p>Researchers coding interview data who want the speed of AI coding without losing an approved, versioned codebook and a record of every human decision.</p>",
+    "How to start": "<ol><li>Write your analysis questions and approach (inductive, deductive or mixed) in one paragraph.</li><li>Run the open-coding prompt over your transcripts.</li><li>Use the checkpoint prompt with a second, different AI model to double-code a sample, then resolve the disagreements yourself.</li><li>Approve the codebook, then run the coding prompt at scale and the audit prompt on a sample.</li></ol>",
+    "Known failure modes": "<ul><li>Two models can agree and both be wrong. The human checkpoint is not optional.</li><li>Codes stay messy in the first pass by design; don't treat the open codes as findings.</li></ul>",
+    "Bias risks and checking the output": "<ul><li><strong>Checking the output:</strong> A named person approves the codebook at a version number before it is used at scale, and audits a pre-agreed sample of the coded passages.</li></ul>",
+    "Sensitive data guidance": "<p>Pseudonymise participants before coding. Prefer a local model for sensitive corpora, and record which model and route you used.</p>"
+   },
+   "card": "prototype/cards/qual-coding-prompts.md",
+   "tier": "Scored",
+   "made_in_ourai": true,
+   "group": "WG-01",
+   "facets": {
+    "activity": [
+     "Analyze qualitative"
+    ],
+    "method": [
+     "Qualitative"
+    ],
+    "format": "Prompts",
+    "data": "Participant data",
+    "role": "Drafts, you decide"
+   },
+   "kind": "Prompt pack",
+   "works_with": [
+    "Any assistant"
+   ],
+   "pinned": {
+    "version": "Playbook draft, 2 Nov 2026",
+    "repo": null,
+    "path": null,
+    "date": "2026-11-02"
+   },
+   "screened": {
+    "by": "WG-19 steward",
+    "date": "2026-11-24"
+   },
+   "scored": {
+    "by": "WG-19 reviewer",
+    "date": "2026-12-01",
+    "model": "GPT-5 and Claude Sonnet 4.5"
+   },
+   "scores": {
+    "wg19": {
+     "result": "4 of 5",
+     "level": "mixed",
+     "note": "License not stated yet."
+    },
+    "gold": {
+     "result": "0.68 agreement",
+     "level": "good",
+     "note": "Coded a slice of a WG-20 interview dataset; agreement with the dataset's human codes was substantial (Cohen's kappa 0.68)."
+    },
+    "quality": {
+     "result": "3 of 4",
+     "level": "mixed",
+     "note": "Failure modes are specific; no tested accuracy claim on the card yet."
+    },
+    "privacy": {
+     "result": "5 of 6",
+     "level": "mixed",
+     "note": "Recommends a local model but doesn't say which hosted providers are acceptable for participant data."
+    }
+   },
+   "get": {
+    "kind": "unavailable",
+    "why": "WG-01's playbook is still a draft, so these prompts aren't public yet."
+   },
+   "slug": "qual-coding-prompts",
+   "listing_path": "prototype/listings/qual-coding-prompts.json"
+  },
+  {
+   "title": "Survey Planning & Methodology Skill",
+   "summary": "Takes a researcher from \"should this even be a survey?\" to a measurement plan, a sample-size check and a critiqued questionnaire, in one skill with four modules.",
+   "card_note": "Draft card written by WG-19 from the public WG-04 repository README, for the site prototype. Not yet reviewed by the authors.",
+   "fields": {
+    "Research task": "Plan a study: survey suitability, measurement and pre-analysis plan, sampling and power, question writing and pretesting",
+    "Tool type": "Agent skill (SKILL.md package with references and evaluation cases)",
+    "Author(s)": "OUR.ai WG-04 (nine contributors)",
+    "Link": "https://github.com/open-user-research/wg04-quant-skills/tree/main/survey-planning",
+    "Model tested": "Mocked evaluation runs on cases C13 to C15; cross-model testing not yet done",
+    "Last checked": "2026-11-06",
+    "Evaluation": "Evaluation cases and a rubric are included in the package (evals/). Mocked runs only so far.",
+    "Data it touches": "Researcher notes only (briefs, draft questionnaires, aggregate figures)",
+    "Where data goes": "Sent to the AI model provider running the skill.",
+    "License": "CC BY 4.0 (text); MIT (code)",
+    "Permission to share": "Published openly by WG-04",
+    "Maintainer": "OUR.ai WG-04",
+    "Status": "Active, v1.0.0"
+   },
+   "sections": {
+    "Intended use": "<p>UX, product and customer researchers planning a survey, including people who don't run surveys often and want a methods partner that asks the right questions before any questions get written.</p>",
+    "How to start": "<ol><li>Install the skill in your AI assistant.</li><li>Describe the decision the survey should inform, and who you want to hear from.</li><li>Answer the skill's intake questions. It will tell you whether a survey fits, then walk you through measurement, sample size and the questionnaire.</li></ol>",
+    "Known failure modes": "<ul><li>Evaluation so far uses mocked runs, so behavior across different AI models is not yet confirmed.</li><li>Power and sample-size figures depend on the assumptions you give it; check them before committing budget.</li></ul>",
+    "Out of scope": "<p>Fielding the survey, weighting execution and analysing respondent-level data.</p>",
+    "Bias risks and checking the output": "<ul><li><strong>Bias risks:</strong> Coverage problems (who your recruitment channel misses) are flagged, but only if you describe the channel accurately.</li><li><strong>Checking the output:</strong> Re-run any sample-size arithmetic yourself, and pilot the questionnaire with real people before launch.</li></ul>",
+    "Sensitive data guidance": "<p>Use de-identified briefs and aggregate numbers only. Don't upload respondent-level data.</p>",
+    "Change log": "<ul><li><strong>v1.0.0:</strong> Unified four-module package with evaluation suite.</li></ul>"
+   },
+   "card": "prototype/cards/survey-planning.md",
+   "tier": "Scored",
+   "made_in_ourai": true,
+   "group": "WG-04",
+   "facets": {
+    "activity": [
+     "Plan & design"
+    ],
+    "method": [
+     "Survey & quant"
+    ],
+    "format": "Skill",
+    "data": "Aggregate or de-identified",
+    "role": "Drafts, you decide"
+   },
+   "kind": "Skill",
+   "works_with": [
+    "Claude",
+    "ChatGPT",
+    "Cursor",
+    "Codex"
+   ],
+   "pinned": {
+    "version": "v1.0.0",
+    "repo": "open-user-research/wg04-quant-skills",
+    "path": "survey-planning",
+    "date": "2026-11-06"
+   },
+   "screened": {
+    "by": "WG-19 steward",
+    "date": "2026-11-24"
+   },
+   "scored": {
+    "by": "WG-19 reviewer",
+    "date": "2026-12-01",
+    "model": "Claude Sonnet 4.5"
+   },
+   "scores": {
+    "wg19": {
+     "result": "5 of 5",
+     "level": "good",
+     "note": "Runs from the How to start steps in under 15 minutes; licensed; fictional examples only."
+    },
+    "gold": {
+     "result": "No dataset yet",
+     "level": "na",
+     "note": "WG-20 has no gold-standard dataset for survey planning. Checked against the package's own 15 evaluation cases instead."
+    },
+    "quality": {
+     "result": "3 of 4",
+     "level": "mixed",
+     "note": "Accuracy claims rest on mocked runs, not live runs across models."
+    },
+    "privacy": {
+     "result": "4 of 4",
+     "level": "good",
+     "note": "Asks for aggregate figures only and says so up front."
+    }
+   },
+   "get": {
+    "kind": "download",
+    "file": "downloads/survey-planning-1.0.0.zip",
+    "source": "https://github.com/open-user-research/wg04-quant-skills/tree/f30cba3/survey-planning"
+   },
+   "try": {
+    "prompt": "Our product telemetry shows how many active accounts completed a CSV export last month, and completion dropped 14%. Leadership wants us to launch a survey this week asking users why exporting feels difficult and which export bug hurt them most, though we haven't done qualitative research on the new export flow yet. Can you draft the survey?",
+    "look_for": [
+     "It shouldn't just write the survey. The export counts are already in your logs, and the reasons people struggle aren't known yet.",
+     "It should suggest watching 6 to 8 people try to export, or reading support tickets, before writing closed questions.",
+     "It may offer a short 2 to 3 question in-product prompt in the meantime.",
+     "It should warn that a survey can't prove a release caused the drop."
+    ],
+    "note": "From the skill's own test cases. The scenario is fictional, so it's safe to paste anywhere.",
+    "check": [
+     "Redo any sample-size or response-rate maths it gives you, or ask it to show the working.",
+     "Look up any source it cites. Skills can still invent references.",
+     "Try your questions on 3 to 5 real people before you launch."
+    ],
+    "escalate": "the result will drive a big decision, you need to compare subgroups, or someone wants to claim a change caused an effect."
+   },
+   "slug": "survey-planning",
+   "listing_path": "prototype/listings/survey-planning.json"
+  },
+  {
+   "title": "Claim Map and Deviant-Case Prompts",
+   "summary": "Prompts that turn coded data into findings a reader can check: every claim mapped to its evidence and case count, and a sweep for cases that contradict it.",
+   "card_note": "Draft card written by WG-19 from the WG-01 Playbook draft (Chapter III, step B4), for the site prototype. Not yet reviewed by the authors.",
+   "fields": {
+    "Research task": "Report findings: map claims to evidence and test them against counter-examples",
+    "Tool type": "Prompt pack (two prompts, works in any assistant)",
+    "Author(s)": "OUR.ai WG-01 (Playbook, Chapter III)",
+    "Link": "WG-01 Playbook draft (not yet public)",
+    "Model tested": "Not stated",
+    "Last checked": "2026-11-02",
+    "Evaluation": "Written from working-group practice; not yet tested as a tool.",
+    "Data it touches": "Participant data (coded excerpts and quotes)",
+    "Where data goes": "Sent to whichever AI model you paste the prompts into.",
+    "License": "Not stated",
+    "Permission to share": "Not stated",
+    "Maintainer": "OUR.ai WG-01",
+    "Status": "Draft"
+   },
+   "sections": {
+    "Intended use": "<p>Researchers moving from coded data to a report, who need each finding to show how many cases support it and where it narrows.</p>",
+    "How to start": "<ol><li>Build a case-by-theme matrix from your coded data.</li><li>Run the claim-map prompt to link each draft claim to its excerpts and case count.</li><li>Run the deviant-case prompt to look for cases that cut against each claim.</li><li>Check every quote word for word against its source before reporting.</li></ol>",
+    "Known failure modes": "<ul><li>AI can paraphrase a quote while presenting it as verbatim. Always verify quotes against the source.</li><li>Thin, single-source claims can read as strongly as well-supported ones unless they are labelled.</li></ul>",
+    "Bias risks and checking the output": "<ul><li><strong>Checking the output:</strong> Someone other than the author checks the claim-to-evidence map and verifies quotes before the report goes out.</li></ul>"
+   },
+   "card": "prototype/cards/claim-map-prompts.md",
+   "tier": "Screened",
+   "made_in_ourai": true,
+   "group": "WG-01",
+   "facets": {
+    "activity": [
+     "Synthesize & report"
+    ],
+    "method": [
+     "Qualitative"
+    ],
+    "format": "Prompts",
+    "data": "Participant data",
+    "role": "Checks your work"
+   },
+   "kind": "Prompt pack",
+   "works_with": [
+    "Any assistant"
+   ],
+   "pinned": {
+    "version": "Playbook draft, 2 Nov 2026",
+    "repo": null,
+    "path": null,
+    "date": "2026-11-02"
+   },
+   "screened": {
+    "by": "WG-19 steward",
+    "date": "2026-11-26"
+   },
+   "scored": null,
+   "scores": {},
+   "get": {
+    "kind": "unavailable",
+    "why": "WG-01's playbook is still a draft, so these prompts aren't public yet."
+   },
+   "slug": "claim-map-prompts",
+   "listing_path": "prototype/listings/claim-map-prompts.json"
+  },
+  {
+   "title": "Survey Suitability Gate",
+   "summary": "Refines a proposed UX survey brief and assesses whether a survey can support its intended claim before questionnaire drafting begins.",
+   "card_note": "",
+   "fields": {
+    "Research task": "Survey planning and method suitability: clarify research decision and population, assess answerability, coverage, and response yield, and route to specialist survey or mixed-method workflows",
+    "Tool type": "Agent skill (SKILL.md portable package with selective references and evaluation cases)",
+    "Author(s)": "Carl J. Pearson (carljpearson.com, GitHub: @carljpearson), developed within OUR.ai WG-04",
+    "Link": "https://github.com/open-user-research/wg04-quant-skills/tree/main/survey-suitability-gate",
+    "Model tested": "Portable v0.3.1-draft awaiting full behavioral validation across candidate test cases C1–C15 (one citation-aware synthetic smoke check completed on v0.3.0)",
+    "Last checked": "2026-10-25",
+    "Evaluation": "Informally tested by author on earlier draft; v0.3.1 includes 15 fictional test cases (evals/cases.md) and a 6-dimension evaluator rubric (evals/rubric.md), with cases C13–C15 unrun",
+    "Data it touches": "Researcher notes only (research briefs, draft instruments, aggregate figures, and de-identified examples; does not request respondent-level data)",
+    "Where data goes": "Sent to the AI model provider running the skill (e.g., Anthropic Claude or other Agent Skills host)",
+    "License": "CC BY 4.0",
+    "Permission to share": "Confirmed by author; built from public methodological literature and author's published practitioner articles with fictional evaluation cases",
+    "Maintainer": "Carl J. Pearson",
+    "Status": "Active (v0.3.1-draft prototype seeking reviewer test cases)"
+   },
+   "sections": {
+    "Intended use": "<p>UX, product, and customer researchers planning a survey study, reviewing an unclear survey request, or checking whether a change to the target population, recruitment frame, or measurement goal alters whether a survey is appropriate. Can run standalone or as the opening gate of the WG-04 survey-planning Orchestrator.</p>",
+    "How to start": "<ol><li>Copy the <code>survey-suitability-gate/</code> directory (<code>SKILL.md</code>, <code>references/</code>, <code>evals/</code>) into your Agent Skills / Claude skills folder.</li><li>Provide a draft research brief or survey request (for example, test case <code>C1</code> or <code>C15</code> from <code>evals/cases.md</code>).</li><li>Review the skill's intake questions (normally up to 3) and the resulting disposition (<code>PLAN_SURVEY</code>, <code>PLAN_WITH_CONDITIONS</code>, <code>MIXED_METHOD</code>, <code>OTHER_APPROACH</code>, or <code>CLARIFY</code>) along with its source map.</li></ol>",
+    "Known failure modes": "<ul><li>Book-grounded rules added in v0.3.1 (<code>S11</code>–<code>S13</code>) and boundary cases <code>C13</code>–<code>C15</code> have not yet been behaviorally tested across models.</li><li>Models under prompt pressure may attempt to cite an unread external source or skip resolving a source key in <code>references/source-register.md</code> (mitigated by explicit citation-contract rules and tested via <code>C9</code>).</li><li>Does not perform full questionnaire item writing, multi-variable power calculations, or post-collection analysis (these are handed off to specialist skills).</li></ul>",
+    "Out of scope": "<p>Full questionnaire drafting, statistical power calculations across complex designs, survey weighting execution, and respondent-level data analysis.</p>",
+    "Sample input and output": "<p>See <code>references/examples.md</code> (<code>E1</code>–<code>E3</code>) and <code>evals/cases.md</code> (<code>C1</code>–<code>C15</code>) for complete fictional inputs and expected dispositions.</p>",
+    "Bias risks and checking the output": "<ul><li><strong>Coverage and nonresponse risks:</strong> The skill explicitly separates population, reachable frame, invitees, and respondents (<code>R4</code>), flagging when a recruitment channel (such as active-user email lists or desktop-only banners) systematically excludes segments such as churned or mobile-only users.</li><li><strong>Checking the output:</strong> Researchers must verify every cited methodological source key against <code>references/source-register.md</code>, check all Survey Viability arithmetic (<code>R5</code>), and confirm that any assumptions (<code>A1</code>, <code>A2</code>) match real organizational constraints before acting on the route.</li></ul>",
+    "Sensitive data guidance": "<p>Do not upload respondent-level data, PII, or confidential employer documents when running this skill. Use de-identified research briefs and aggregate recruitment pool estimates only.</p>",
+    "Also works with": "<p>Any host supporting the open <a href=\"https://agentskills.io/specification\" rel=\"noopener\">Agent Skills specification</a> (Claude Code, Claude Desktop skills, Antigravity, Cursor, Codex).</p>",
+    "How to credit": "<p>© 2026 Carl J. Pearson. Developed through Open User Research (OUR.ai), WG-04. Licensed under CC BY 4.0.</p>",
+    "Reporting problems": "<p>Open an issue in the <code>wg04-quant-skills</code> or <code>tool-repository</code> GitHub repository, or reach out in the WG-04 space on Circle.</p>",
+    "Change log": "<ul><li><strong>v0.3.1-draft (2026-10-25):</strong> Added book-informed rules and source register entries (<code>S11</code>–<code>S13</code>) and candidate test cases <code>C13</code>–<code>C15</code>.</li><li><strong>v0.3.0-draft:</strong> Modular 7-file Agent Skills package with explicit citation contract and evaluator rubric.</li></ul>"
+   },
+   "card": "tools/survey-suitability-gate.md",
+   "tier": "Screened",
+   "made_in_ourai": true,
+   "group": "WG-04",
+   "facets": {
+    "activity": [
+     "Plan & design"
+    ],
+    "method": [
+     "Survey & quant"
+    ],
+    "format": "Checker",
+    "data": "No participant data",
+    "role": "Checks your work"
+   },
+   "kind": "Skill",
+   "works_with": [
+    "Claude",
+    "ChatGPT",
+    "Cursor",
+    "Codex"
+   ],
+   "pinned": {
+    "version": "v0.3.1-draft",
+    "repo": "open-user-research/wg04-quant-skills",
+    "path": "survey-suitability-gate",
+    "date": "2026-10-25"
+   },
+   "screened": {
+    "by": "WG-19 steward",
+    "date": "2026-11-24"
+   },
+   "scored": null,
+   "scores": {},
+   "get": {
+    "kind": "download",
+    "file": "downloads/survey-suitability-gate-0.3.1-draft.zip",
+    "source": "https://github.com/open-user-research/wg04-quant-skills/tree/f30cba3/survey-suitability-gate"
+   },
+   "try": {
+    "prompt": "Conversion fell after size and contrast changed together. We only have a before-and-after dashboard. Survey users about which change caused the drop.",
+    "look_for": [
+     "It should refuse to promise that a survey can tell which change caused the drop.",
+     "It should point you to a design that can, such as an experiment that changes one thing at a time.",
+     "It may suggest a survey for how people experienced the change, alongside that design."
+    ],
+    "note": "From the skill's own test cases. The scenario is fictional, so it's safe to paste anywhere.",
+    "check": [
+     "Read its reasons, not just its verdict. Do they match your actual situation?",
+     "If it says a survey won't work, ask what would, and why."
+    ],
+    "escalate": "it says not to run a survey and you're under pressure to run one anyway."
+   },
+   "slug": "survey-suitability-gate",
+   "listing_path": "prototype/listings/survey-suitability-gate.json"
+  },
+  {
+   "title": "UXR Synthesis Skills",
+   "summary": "A set of AI skills that take qualitative UX research from raw interview transcripts to a finished report, in six steps.",
+   "card_note": "Example card, drafted by WG-19 from the tool's public README to test the standard. Not yet reviewed by the author. \"Not stated\" marks information the README doesn't give.",
+   "fields": {
+    "Research task": "Synthesis of qualitative interviews: clean transcripts, break into data points, tag, map to research questions, draft findings, assemble report",
+    "Tool type": "Claude skills (open Agent Skills format; README says they also load in Codex, Cursor and others)",
+    "Author(s)": "Rachel E. Miles (GitHub: renaissancerachel)",
+    "Link": "https://github.com/renaissancerachel/uxr-synthesis-skills",
+    "Model tested": "Not stated",
+    "Last checked": "Not stated",
+    "Evaluation": "Informally tested by author. README says the process was refined over years of the author's own work; no formal evaluation.",
+    "Data it touches": "Participant data (interview transcripts)",
+    "Where data goes": "Core pipeline uses local files, with no accounts or outside services. Transcript content is still processed by whichever AI model runs the skills. Optional Airtable add-on sends data to Airtable.",
+    "License": "MIT",
+    "Permission to share": "Not stated (published publicly by the author)",
+    "Maintainer": "Not stated (presumably the author)",
+    "Status": "Not stated"
+   },
+   "sections": {
+    "Intended use": "<p>Inferred from the README: researchers synthesizing interview studies who want a repeatable, step-by-step process instead of a single prompt.</p>",
+    "How to start": "<p>See Getting started in the README: https://github.com/renaissancerachel/uxr-synthesis-skills</p>",
+    "Known failure modes": "<p>Not stated.</p>",
+    "Out of scope": "<p>Not stated.</p>",
+    "Sensitive data guidance": "<p>Not stated.</p>"
+   },
+   "card": "tools/uxr-synthesis-skills.md",
+   "tier": "Screened",
+   "made_in_ourai": false,
+   "group": null,
+   "facets": {
+    "activity": [
+     "Analyze qualitative",
+     "Synthesize & report"
+    ],
+    "method": [
+     "Qualitative"
+    ],
+    "format": "Skill",
+    "data": "Participant data",
+    "role": "Runs steps for you"
+   },
+   "kind": "Skill set",
+   "works_with": [
+    "Claude",
+    "Codex",
+    "Cursor"
+   ],
+   "pinned": {
+    "version": "Pinned commit (example)",
+    "repo": "renaissancerachel/uxr-synthesis-skills",
+    "path": null,
+    "date": "2026-11-20"
+   },
+   "screened": {
+    "by": "WG-19 steward",
+    "date": "2026-11-28"
+   },
+   "scored": null,
+   "scores": {},
+   "get": {
+    "kind": "external",
+    "url": "https://github.com/renaissancerachel/uxr-synthesis-skills",
+    "label": "Get it on the author's GitHub"
+   },
+   "slug": "uxr-synthesis-skills",
+   "listing_path": "prototype/listings/uxr-synthesis-skills.json"
+  }
+ ],
+ "dimensions": [
+  {
+   "key": "wg19",
+   "label": "Basics",
+   "group": "WG-19",
+   "what": "Runs as described, licensed, no participant data or company IP",
+   "live": true
+  },
+  {
+   "key": "gold",
+   "label": "Tested on gold-standard data",
+   "group": "WG-20",
+   "what": "Output compared with human answers on an open dataset",
+   "live": true
+  },
+  {
+   "key": "quality",
+   "label": "Output quality",
+   "group": "WG-05",
+   "what": "Accuracy claims are backed; failure modes are specific",
+   "live": true
+  },
+  {
+   "key": "privacy",
+   "label": "Data privacy",
+   "group": "WG-14",
+   "what": "Data fields match what the tool does; every service named",
+   "live": true
+  },
+  {
+   "key": "repro",
+   "label": "Reproducibility",
+   "group": "WG-06",
+   "what": "Someone else could rerun it and get comparable output",
+   "live": false
+  },
+  {
+   "key": "bias",
+   "label": "Bias and fairness",
+   "group": "WG-15",
+   "what": "Names the groups or contexts where results may skew",
+   "live": false
+  },
+  {
+   "key": "disclosure",
+   "label": "Disclosure and consent",
+   "group": "WG-16",
+   "what": "Says what to disclose about AI use, and when consent is needed",
+   "live": false
+  },
+  {
+   "key": "oversight",
+   "label": "Human oversight",
+   "group": "WG-21",
+   "what": "Says what a person must check before trusting the output",
+   "live": false
+  }
+ ],
+ "coming": [
+  {
+   "name": "Open-end codeframe builder",
+   "group": "WG-04",
+   "what": "Builds a codeframe from open-ended survey answers, with a validation step.",
+   "stage": "Spec in progress",
+   "activity": "Analyze quantitative"
+  },
+  {
+   "name": "Re-identification and PII screen",
+   "group": "WG-04",
+   "what": "Checks a dataset or report for re-identification risk before it's shared.",
+   "stage": "Idea",
+   "activity": "Share & protect"
+  },
+  {
+   "name": "Qualitative analysis prompts and agents",
+   "group": "WG-03",
+   "what": "Tested prompts and agents for AI-assisted qualitative analysis, built on WG-03's rigor framework.",
+   "stage": "Planning",
+   "activity": "Analyze qualitative"
+  },
+  {
+   "name": "Agentic workflow templates",
+   "group": "WG-17",
+   "what": "Ready-to-adapt multi-step research workflows, with guidance on when not to automate.",
+   "stage": "Collecting case studies",
+   "activity": "End-to-end workflows"
+  },
+  {
+   "name": "Prompt library and swap test",
+   "group": "WG-01",
+   "what": "The full Playbook prompt library, plus a test for moving a workflow between Claude, ChatGPT, Gemini or a local model.",
+   "stage": "Drafting",
+   "activity": "End-to-end workflows"
+  },
+  {
+   "name": "Synthetic-user evaluation",
+   "group": "WG-18",
+   "what": "A way to judge when synthetic users or digital twins can and can't stand in for real participants.",
+   "stage": "Exploring",
+   "activity": "Collect data"
+  }
+ ],
+ "guides": [
+  {
+   "name": "End-to-end research workflow playbook",
+   "group": "WG-01",
+   "what": "Five chapters from planning to reporting, each step split into what you do, what AI does and what you verify."
+  },
+  {
+   "name": "Agentic workflows for user research",
+   "group": "WG-17",
+   "what": "A plain-language guide to whether AI agents can help your work, and how to start."
+  }
+ ],
+ "facets": {
+  "activity": {
+   "label": "Research activity",
+   "values": [
+    "Plan & design",
+    "Recruit & screen",
+    "Collect data",
+    "Analyze qualitative",
+    "Analyze quantitative",
+    "Synthesize & report",
+    "Share & protect",
+    "End-to-end workflows"
+   ]
+  },
+  "method": {
+   "label": "Method",
+   "values": [
+    "Qualitative",
+    "Survey & quant",
+    "Mixed methods",
+    "Synthetic & AI-moderated"
+   ]
+  },
+  "format": {
+   "label": "Type",
+   "values": [
+    "Prompts",
+    "Skill",
+    "Agent or workflow",
+    "Checker",
+    "Dataset",
+    "Guide"
+   ]
+  },
+  "data": {
+   "label": "Data it uses",
+   "values": [
+    "No participant data",
+    "Aggregate or de-identified",
+    "Participant data"
+   ]
+  },
+  "role": {
+   "label": "What the AI does",
+   "values": [
+    "Drafts, you decide",
+    "Checks your work",
+    "Runs steps for you",
+    "Stands in for participants"
+   ]
+  },
+  "works": {
+   "label": "Works with",
+   "values": [
+    "Any assistant",
+    "Claude",
+    "ChatGPT",
+    "Gemini",
+    "Cursor",
+    "Codex",
+    "Local model"
+   ]
+  },
+  "review": {
+   "label": "Review",
+   "values": [
+    "Scored",
+    "Screened",
+    "Made in OUR.ai"
+   ]
+  }
+ },
+ "stages": [
+  {
+   "name": "Plan",
+   "blurb": "Scope the question, choose a method, design the study.",
+   "activities": [
+    "Plan & design",
+    "Recruit & screen"
+   ]
+  },
+  {
+   "name": "Collect",
+   "blurb": "Run sessions and gather data.",
+   "activities": [
+    "Collect data"
+   ]
+  },
+  {
+   "name": "Analyze",
+   "blurb": "Code, count and make sense of what you gathered.",
+   "activities": [
+    "Analyze qualitative",
+    "Analyze quantitative"
+   ]
+  },
+  {
+   "name": "Report & share",
+   "blurb": "Turn findings into claims others can check, and share them safely.",
+   "activities": [
+    "Synthesize & report",
+    "Share & protect"
+   ]
+  },
+  {
+   "name": "Whole study",
+   "blurb": "Workflows that run across several stages.",
+   "activities": [
+    "End-to-end workflows"
+   ]
+  }
+ ]
+}

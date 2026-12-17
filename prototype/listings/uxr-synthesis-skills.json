@@ -1,0 +1,41 @@
+{
+  "card": "tools/uxr-synthesis-skills.md",
+  "tier": "Screened",
+  "made_in_ourai": false,
+  "group": null,
+  "facets": {
+    "activity": [
+      "Analyze qualitative",
+      "Synthesize & report"
+    ],
+    "method": [
+      "Qualitative"
+    ],
+    "format": "Skill",
+    "data": "Participant data",
+    "role": "Runs steps for you"
+  },
+  "kind": "Skill set",
+  "works_with": [
+    "Claude",
+    "Codex",
+    "Cursor"
+  ],
+  "pinned": {
+    "version": "Pinned commit (example)",
+    "repo": "renaissancerachel/uxr-synthesis-skills",
+    "path": null,
+    "date": "2026-11-20"
+  },
+  "screened": {
+    "by": "WG-19 steward",
+    "date": "2026-11-28"
+  },
+  "scored": null,
+  "scores": {},
+  "get": {
+    "kind": "external",
+    "url": "https://github.com/renaissancerachel/uxr-synthesis-skills",
+    "label": "Get it on the author's GitHub"
+  }
+}
